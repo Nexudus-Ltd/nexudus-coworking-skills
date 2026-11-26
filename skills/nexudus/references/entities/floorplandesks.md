@@ -75,6 +75,17 @@ FloorPlanDesks support Search, Get, Create, Update, Delete.
 | `--resource-privacy-screen` | bool | Display value for Resource.PrivacyScreen. |
 | `--resource-soundproof` | bool | Display value for Resource.Soundproof. |
 | `--resource-shifts` | string | Display value for Resource.Shifts. |
+| `--default-tariff-id` | long | ID of the optional plan this unit is sold on through the Members Portal floor plan sign-up: only units with a default plan are offered there, and a customer who picks the unit gets a contract for this plan with the unit assigned. A package with its own plan replaces this plan when the package is chosen. The plan does not need to be visible in the plan list |
+| `--default-tariff-name` | string | Display value for DefaultTariff.Name. |
+| `--default-tariff-invoice-every` | int | Display value for DefaultTariff.InvoiceEvery. |
+| `--from-default-tariff-invoice-every` | range | |
+| `--to-default-tariff-invoice-every` | range | |
+| `--default-tariff-invoice-every-weeks` | int | Display value for DefaultTariff.InvoiceEveryWeeks. |
+| `--from-default-tariff-invoice-every-weeks` | range | |
+| `--to-default-tariff-invoice-every-weeks` | range | |
+| `--default-tariff-price` | decimal | Display value for DefaultTariff.Price. |
+| `--from-default-tariff-price` | range | |
+| `--to-default-tariff-price` | range | |
 | `--size` | decimal | Floor area stored in square metres; the Admin UI may display and convert it to square feet, and a linked layout area can overwrite it when SizeIsLinkedToArea is true |
 | `--from-size` | range | |
 | `--to-size` | range | |
@@ -96,6 +107,9 @@ FloorPlanDesks support Search, Get, Create, Update, Delete.
 | `--price-for-ai` | decimal | Optional price override in the location's currency used for AI display and budget matching; null falls back to Price |
 | `--from-price-for-ai` | range | |
 | `--to-price-for-ai` | range | |
+| `--turnaround-days` | int | Optional number of days kept free between one contract on this unit and the next when it is sold through the Members Portal floor plan sign-up, so the unit can be cleared and prepared; null uses the location's Signup.UnitTurnaroundDays setting. Contracts added by administrators are not limited by it |
+| `--from-turnaround-days` | range | |
+| `--to-turnaround-days` | range | |
 | `--coworker-contract-ids` | string | Read-only comma-separated IDs of contracts linked to this unit; update the contracts rather than this projection |
 | `--coworker-contract-full-names` | string | Read-only comma-separated customer names from contracts linked to this unit; update the contracts rather than this projection |
 | `--coworker-contract-start-dates` | string | Read-only comma-separated start dates from contracts linked to this unit; update the contracts rather than this projection |
@@ -130,6 +144,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--name` | string, required | Required, non-empty display name of the floor plan unit, such as 'Office 3' or 'Hot Desk 12' |
 | `--item-type` | enum, required | Type of unit: Office, DedicatedDesk, HotDesk, Other, or Room; AI private-office recommendations include only Office units |
 | `--resource-id` | long | ID of the optional bookable resource connected to this unit so customers can book it through a floor plan view |
+| `--default-tariff-id` | long | ID of the optional plan this unit is sold on through the Members Portal floor plan sign-up: only units with a default plan are offered there, and a customer who picks the unit gets a contract for this plan with the unit assigned. A package with its own plan replaces this plan when the package is chosen. The plan does not need to be visible in the plan list |
 | `--size` | decimal, required | Floor area stored in square metres; the Admin UI may display and convert it to square feet, and a linked layout area can overwrite it when SizeIsLinkedToArea is true |
 | `--size-is-linked-to-area` | bool | Whether Size is synchronized from the Floor Plan Editor area identified by FloorPlanLayoutAssetUniqueId when that linked area exists |
 | `--capacity` | decimal, required | Target number of seats for this unit, used for occupancy reporting and as a minimum-capacity filter in AI private-office recommendations |
@@ -141,6 +156,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--notes-for-ai` | string | Optional notes for AI recommendations, limited to 1,024 characters, such as accessibility, furnishing, natural light, or noise information |
 | `--show-price-for-ai` | bool | Whether AI recommendations may show a price for this unit; this does not stop PriceForAi or Price from being used to match a customer's budget |
 | `--price-for-ai` | decimal | Optional price override in the location's currency used for AI display and budget matching; null falls back to Price |
+| `--turnaround-days` | int | Optional number of days kept free between one contract on this unit and the next when it is sold through the Members Portal floor plan sign-up, so the unit can be cleared and prepared; null uses the location's Signup.UnitTurnaroundDays setting. Contracts added by administrators are not limited by it |
 | `--available-from-time` | DateTime | Inclusive UTC start of the reporting availability window; when omitted on create it defaults to the start of the current day at the location, and it must precede AvailableToTime when both are set |
 | `--available-to-time` | DateTime | Optional inclusive UTC end of the reporting availability window; null means no end, and it must follow AvailableFromTime when both are set |
 | `--floor-plan-layout-asset-unique-id` | string | Floor Plan Editor-managed area GUID that links this unit to a layout asset and drives linked Size synchronization |
@@ -155,6 +171,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--name` | string | Required, non-empty display name of the floor plan unit, such as 'Office 3' or 'Hot Desk 12' |
 | `--item-type` | enum | Type of unit: Office, DedicatedDesk, HotDesk, Other, or Room; AI private-office recommendations include only Office units |
 | `--resource-id` | long | ID of the optional bookable resource connected to this unit so customers can book it through a floor plan view |
+| `--default-tariff-id` | long | ID of the optional plan this unit is sold on through the Members Portal floor plan sign-up: only units with a default plan are offered there, and a customer who picks the unit gets a contract for this plan with the unit assigned. A package with its own plan replaces this plan when the package is chosen. The plan does not need to be visible in the plan list |
 | `--size` | decimal | Floor area stored in square metres; the Admin UI may display and convert it to square feet, and a linked layout area can overwrite it when SizeIsLinkedToArea is true |
 | `--size-is-linked-to-area` | bool | Whether Size is synchronized from the Floor Plan Editor area identified by FloorPlanLayoutAssetUniqueId when that linked area exists |
 | `--capacity` | decimal | Target number of seats for this unit, used for occupancy reporting and as a minimum-capacity filter in AI private-office recommendations |
@@ -166,6 +183,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--notes-for-ai` | string | Optional notes for AI recommendations, limited to 1,024 characters, such as accessibility, furnishing, natural light, or noise information |
 | `--show-price-for-ai` | bool | Whether AI recommendations may show a price for this unit; this does not stop PriceForAi or Price from being used to match a customer's budget |
 | `--price-for-ai` | decimal | Optional price override in the location's currency used for AI display and budget matching; null falls back to Price |
+| `--turnaround-days` | int | Optional number of days kept free between one contract on this unit and the next when it is sold through the Members Portal floor plan sign-up, so the unit can be cleared and prepared; null uses the location's Signup.UnitTurnaroundDays setting. Contracts added by administrators are not limited by it |
 | `--available-from-time` | DateTime | Inclusive UTC start of the reporting availability window; when omitted on create it defaults to the start of the current day at the location, and it must precede AvailableToTime when both are set |
 | `--available-to-time` | DateTime | Optional inclusive UTC end of the reporting availability window; null means no end, and it must follow AvailableFromTime when both are set |
 | `--floor-plan-layout-asset-unique-id` | string | Floor Plan Editor-managed area GUID that links this unit to a layout asset and drives linked Size synchronization |

@@ -90,6 +90,7 @@ CoworkerDeliveries also support entity commands.
 | `--returned-to-sender-on` | DateTime | For a virtual-office return workflow, date and time the delivery was returned to the sender, recorded with ReturnedToSender. |
 | `--from-returned-to-sender-on` | range | |
 | `--to-returned-to-sender-on` | range | |
+| `--forwarding-address-unique-id` | string | UniqueId of the forwarding address this delivery goes to when it is forwarded: one of the addresses in the Nexudus.VO.ForwardingAddresses custom field of a nominated recipient (contract_contact_get) on the customer's virtual-office contract. When left empty on create it defaults to the first default address among those recipients. Set it only to an address read from those recipients. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
@@ -143,6 +144,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--shredded-on` | DateTime | For a virtual-office shredding workflow, date and time the delivery was shredded, recorded with Shredded. |
 | `--stored-for-collection-on` | DateTime | For a virtual-office collection workflow, date and time the delivery was placed in storage for collection, recorded with StoredForCollection. |
 | `--returned-to-sender-on` | DateTime | For a virtual-office return workflow, date and time the delivery was returned to the sender, recorded with ReturnedToSender. |
+| `--forwarding-address-unique-id` | string | UniqueId of the forwarding address this delivery goes to when it is forwarded: one of the addresses in the Nexudus.VO.ForwardingAddresses custom field of a nominated recipient (contract_contact_get) on the customer's virtual-office contract. When left empty on create it defaults to the first default address among those recipients. Set it only to an address read from those recipients. |
 
 #### CoworkerDelivery update options
 
@@ -183,6 +185,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--shredded-on` | DateTime | For a virtual-office shredding workflow, date and time the delivery was shredded, recorded with Shredded. |
 | `--stored-for-collection-on` | DateTime | For a virtual-office collection workflow, date and time the delivery was placed in storage for collection, recorded with StoredForCollection. |
 | `--returned-to-sender-on` | DateTime | For a virtual-office return workflow, date and time the delivery was returned to the sender, recorded with ReturnedToSender. |
+| `--forwarding-address-unique-id` | string | UniqueId of the forwarding address this delivery goes to when it is forwarded: one of the addresses in the Nexudus.VO.ForwardingAddresses custom field of a nominated recipient (contract_contact_get) on the customer's virtual-office contract. When left empty on create it defaults to the first default address among those recipients. Set it only to an address read from those recipients. |
 
 #### CoworkerDelivery PII fields
 

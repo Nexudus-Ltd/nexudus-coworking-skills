@@ -2,7 +2,7 @@
 
 <!-- BEGIN:GENERATED entity=CoworkerBookingCreditUseHistories -->
 
-A read-only ledger entry for a customer booking credit (monetary credit). The system writes one entry each time credit is spent on a booking, an event ticket or an invoice, and each time an admin adjusts the balance. creditUsed is the amount deducted; a negative amount is credit given back by a manual adjustment. bookingId, eventAttendeeId and the description say what the credit paid for, and the denormalised fields (bookingResourceName, bookingFromTime, eventAttendeeCalendarEventName, ...) save fetching those records. Filter by coworkerBookingCredit_id for one credit, or by coworker_id / coworker_id_in for a customer's or a team's usage across all their credits. To add or remove credit, run ADJUST_BOOKING_CREDIT on the booking credit; entries cannot be created or edited here.
+A read-only ledger entry for a customer money credit (internally CoworkerBookingCredit; older name: booking credit). The system writes one entry each time credit is spent on a booking, an event ticket or an invoice, and each time an admin adjusts the balance. creditUsed is the amount deducted; a negative amount is credit given back by a manual adjustment. bookingId, eventAttendeeId and the description say what the credit paid for, and the denormalised fields (bookingResourceName, bookingFromTime, eventAttendeeCalendarEventName, ...) save fetching those records. Filter by coworkerBookingCredit_id for one credit, or by coworker_id / coworker_id_in for a customer's or a team's usage across all their credits. To add or remove credit, run ADJUST_BOOKING_CREDIT on the money credit; entries cannot be created or edited here.
 
 CoworkerBookingCreditUseHistories support Search, Get, Create, Update (no Delete via API).
 
@@ -24,7 +24,7 @@ CoworkerBookingCreditUseHistories support Search, Get, Create, Update (no Delete
 | Option | Type | Description |
 | --- | --- | --- |
 | `--description` | string | Optional description or note for this credit use entry |
-| `--coworker-booking-credit-id` | long | ID of the booking credit that was consumed |
+| `--coworker-booking-credit-id` | long | ID of the money credit that was consumed |
 | `--coworker-booking-credit-business-currency-code` | string | Display value for CoworkerBookingCredit.Business.Currency.Code. |
 | `--coworker-booking-credit-coworker-id` | int | Display value for CoworkerBookingCredit.Coworker.Id. |
 | `--from-coworker-booking-credit-coworker-id` | range | |
@@ -79,7 +79,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | Option | Type | Description |
 | --- | --- | --- |
 | `--description` | string | Optional description or note for this credit use entry |
-| `--coworker-booking-credit-id` | long, required | ID of the booking credit that was consumed |
+| `--coworker-booking-credit-id` | long, required | ID of the money credit that was consumed |
 | `--booking-id` | long | ID of the booking this credit was applied to, if the credit was used for a booking |
 | `--coworker-invoice-line-id` | long | ID of the invoice line this credit was applied to, if the credit was used against an invoice |
 | `--event-attendee-id` | long | ID of the event attendance record this credit was applied to, if the credit was used for an event |
@@ -90,7 +90,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | Option | Type | Description |
 | --- | --- | --- |
 | `--description` | string | Optional description or note for this credit use entry |
-| `--coworker-booking-credit-id` | long | ID of the booking credit that was consumed |
+| `--coworker-booking-credit-id` | long | ID of the money credit that was consumed |
 | `--booking-id` | long | ID of the booking this credit was applied to, if the credit was used for a booking |
 | `--coworker-invoice-line-id` | long | ID of the invoice line this credit was applied to, if the credit was used against an invoice |
 | `--event-attendee-id` | long | ID of the event attendance record this credit was applied to, if the credit was used for an event |

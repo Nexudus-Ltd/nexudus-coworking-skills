@@ -29,7 +29,7 @@ CustomFields support Search, Get, Create, Update, Delete.
 | `--display-order` | int | Numeric display order for this field among the location's custom fields; lower values appear first and the server normalizes the ordering after changes. |
 | `--from-display-order` | range | |
 | `--to-display-order` | range | |
-| `--record-type` | enum | Record type this field collects data for: Coworker, Team, FloorPlanDesk, CrmOpportunity, Visitor, Proposal, CoworkerInternal, HelpDeskMessage, HelpDeskDepartment, Product, Booking, CoworkerInvoice, Business, CoworkerContract, Tariff, Resource, FloorPlan, InventoryAsset, or Events. A Coworker field cannot later be changed to another type. |
+| `--record-type` | enum | Record type this field collects data for: Coworker, Team, FloorPlanDesk, CrmOpportunity, Visitor, Proposal, CoworkerInternal, HelpDeskMessage, HelpDeskDepartment, Product, Booking, CoworkerInvoice, Business, CoworkerContract, Tariff, Resource, FloorPlan, InventoryAsset, or CalendarEvent. A Coworker field cannot later be changed to another type. |
 | `--field-type` | enum | Input type and validation for captured values: Text, LongText, Boolean, Dropdown, Date, Integer, or Decimal. AvailableOptions is retained only for Dropdown. |
 | `--coworker-field-position` | enum | Customer-record tab where the field is placed: General, Contact, Profile, Billing, Access, or Notes. This applies when RecordType is Coworker. |
 | `--available-options` | string | Comma-separated permitted choices for a Dropdown field; submitted values must exactly match these trimmed options. The server clears this value for every other FieldType. |
@@ -77,7 +77,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--business-id` | long, required | ID of the location that owns this custom field. Customer fields must belong to the top-level location; other record types are available across the location network. |
 | `--name` | string, required | Required label shown for this custom field. It must be unique across the location network unless it is the linked resource/booking counterpart. |
 | `--display-order` | int, required | Numeric display order for this field among the location's custom fields; lower values appear first and the server normalizes the ordering after changes. |
-| `--record-type` | enum, required | Record type this field collects data for: Coworker, Team, FloorPlanDesk, CrmOpportunity, Visitor, Proposal, CoworkerInternal, HelpDeskMessage, HelpDeskDepartment, Product, Booking, CoworkerInvoice, Business, CoworkerContract, Tariff, Resource, FloorPlan, InventoryAsset, or Events. A Coworker field cannot later be changed to another type. |
+| `--record-type` | enum, required | Record type this field collects data for: Coworker, Team, FloorPlanDesk, CrmOpportunity, Visitor, Proposal, CoworkerInternal, HelpDeskMessage, HelpDeskDepartment, Product, Booking, CoworkerInvoice, Business, CoworkerContract, Tariff, Resource, FloorPlan, InventoryAsset, or CalendarEvent. A Coworker field cannot later be changed to another type. |
 | `--field-type` | enum, required | Input type and validation for captured values: Text, LongText, Boolean, Dropdown, Date, Integer, or Decimal. AvailableOptions is retained only for Dropdown. |
 | `--coworker-field-position` | enum, required | Customer-record tab where the field is placed: General, Contact, Profile, Billing, Access, or Notes. This applies when RecordType is Coworker. |
 | `--available-options` | string | Comma-separated permitted choices for a Dropdown field; submitted values must exactly match these trimmed options. The server clears this value for every other FieldType. |
@@ -121,7 +121,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--business-id` | long | ID of the location that owns this custom field. Customer fields must belong to the top-level location; other record types are available across the location network. |
 | `--name` | string | Required label shown for this custom field. It must be unique across the location network unless it is the linked resource/booking counterpart. |
 | `--display-order` | int | Numeric display order for this field among the location's custom fields; lower values appear first and the server normalizes the ordering after changes. |
-| `--record-type` | enum | Record type this field collects data for: Coworker, Team, FloorPlanDesk, CrmOpportunity, Visitor, Proposal, CoworkerInternal, HelpDeskMessage, HelpDeskDepartment, Product, Booking, CoworkerInvoice, Business, CoworkerContract, Tariff, Resource, FloorPlan, InventoryAsset, or Events. A Coworker field cannot later be changed to another type. |
+| `--record-type` | enum | Record type this field collects data for: Coworker, Team, FloorPlanDesk, CrmOpportunity, Visitor, Proposal, CoworkerInternal, HelpDeskMessage, HelpDeskDepartment, Product, Booking, CoworkerInvoice, Business, CoworkerContract, Tariff, Resource, FloorPlan, InventoryAsset, or CalendarEvent. A Coworker field cannot later be changed to another type. |
 | `--field-type` | enum | Input type and validation for captured values: Text, LongText, Boolean, Dropdown, Date, Integer, or Decimal. AvailableOptions is retained only for Dropdown. |
 | `--coworker-field-position` | enum | Customer-record tab where the field is placed: General, Contact, Profile, Billing, Access, or Notes. This applies when RecordType is Coworker. |
 | `--available-options` | string | Comma-separated permitted choices for a Dropdown field; submitted values must exactly match these trimmed options. The server clears this value for every other FieldType. |
@@ -168,7 +168,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 
 | Option | Valid values |
 | ------ | ------------ |
-| `--record-type` | `1` Coworker, `2` Team, `3` FloorPlanDesk, `4` CrmOpportunity, `5` Visitor, `6` Proposal, `7` CoworkerInternal, `8` HelpDeskMessage, `9` HelpDeskDepartment, `10` Product, `11` Booking, `12` CoworkerInvoice, `13` Business, `14` CoworkerContract, `15` Tariff, `16` Resource, `17` FloorPlan, `18` InventoryAsset |
+| `--record-type` | `1` Coworker, `2` Team, `3` FloorPlanDesk, `4` CrmOpportunity, `5` Visitor, `6` Proposal, `7` CoworkerInternal, `8` HelpDeskMessage, `9` HelpDeskDepartment, `10` Product, `11` Booking, `12` CoworkerInvoice, `13` Business, `14` CoworkerContract, `15` Tariff, `16` Resource, `17` FloorPlan, `18` InventoryAsset, `19` CalendarEvent |
 | `--field-type` | `1` Text, `2` LongText, `3` Boolean, `4` Dropdown, `5` Date, `6` Integer, `7` Decimal |
 | `--coworker-field-position` | `1` General, `2` Contact, `3` Profile, `4` Billing, `5` Access, `6` Notes |
 | `--visibility` | `1` Visible, `2` ReadOnly, `3` Internal |

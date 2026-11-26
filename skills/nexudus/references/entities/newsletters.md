@@ -76,6 +76,6 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 
 | Option | Valid values |
 | ------ | ------------ |
-| `--language` | `1` EnglishUS, `2` Spanish, `3` EnglishUK |
+| `--language` | `1` EnglishUS, `2` Spanish, `3` EnglishUK, `4` French |
 
 <!-- END:GENERATED entity=NewsLetters -->

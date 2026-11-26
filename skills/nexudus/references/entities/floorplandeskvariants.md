@@ -44,6 +44,17 @@ FloorPlanDeskVariants support Search, Get, Create, Update, Delete.
 | `--coworker-coworker-type` | string | Display value for Coworker.CoworkerType. |
 | `--coworker-email` | string | Display value for Coworker.Email. |
 | `--coworker-team-names` | string | Display value for Coworker.TeamNames. |
+| `--tariff-id` | long | ID of the optional plan this package is sold on through the Members Portal floor plan sign-up; when empty the package uses its unit's default plan. A customer who picks the package gets a contract for this plan with the unit and the package assigned |
+| `--tariff-name` | string | Display value for Tariff.Name. |
+| `--tariff-invoice-every` | int | Display value for Tariff.InvoiceEvery. |
+| `--from-tariff-invoice-every` | range | |
+| `--to-tariff-invoice-every` | range | |
+| `--tariff-invoice-every-weeks` | int | Display value for Tariff.InvoiceEveryWeeks. |
+| `--from-tariff-invoice-every-weeks` | range | |
+| `--to-tariff-invoice-every-weeks` | range | |
+| `--tariff-price` | decimal | Display value for Tariff.Price. |
+| `--from-tariff-price` | range | |
+| `--to-tariff-price` | range | |
 | `--name` | string | Required, non-empty display name for this alternate floor plan unit configuration |
 | `--size` | decimal | Optional floor area in square metres for this configuration |
 | `--from-size` | range | |
@@ -94,6 +105,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | --- | --- | --- |
 | `--floor-plan-desk-id` | long, required | ID of the required floor plan unit this variant configures; the unit determines the owning location |
 | `--coworker-id` | long | ID of the optional customer this variant is associated with |
+| `--tariff-id` | long | ID of the optional plan this package is sold on through the Members Portal floor plan sign-up; when empty the package uses its unit's default plan. A customer who picks the package gets a contract for this plan with the unit and the package assigned |
 | `--name` | string, required | Required, non-empty display name for this alternate floor plan unit configuration |
 | `--size` | decimal | Optional floor area in square metres for this configuration |
 | `--capacity` | decimal | Optional number of seats this configuration can accommodate |
@@ -116,6 +128,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | --- | --- | --- |
 | `--floor-plan-desk-id` | long | ID of the required floor plan unit this variant configures; the unit determines the owning location |
 | `--coworker-id` | long | ID of the optional customer this variant is associated with |
+| `--tariff-id` | long | ID of the optional plan this package is sold on through the Members Portal floor plan sign-up; when empty the package uses its unit's default plan. A customer who picks the package gets a contract for this plan with the unit and the package assigned |
 | `--name` | string | Required, non-empty display name for this alternate floor plan unit configuration |
 | `--size` | decimal | Optional floor area in square metres for this configuration |
 | `--capacity` | decimal | Optional number of seats this configuration can accommodate |

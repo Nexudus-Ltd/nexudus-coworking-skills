@@ -2,17 +2,7 @@
 
 <!-- BEGIN:GENERATED entity=ContractContacts -->
 
-A **ContractContact** is a key contact entry on a virtual office contract (`CoworkerContract`). Contacts can be directors, company aliases, or nominated recipients, and are used to identify, validate, and handle mail and deliveries addressed to anyone connected to a virtual office contract.
-
-Each entry can be linked to an existing coworker via `--coworker-id`, in which case the coworker's name and email are resolved automatically. Alternatively, provide `--full-name` and `--email` directly for contacts who do not have a coworker record.
-
-Use `--contract-contact-type` to classify the contact:
-
-| Type                | Description                                                                 |
-| ------------------- | --------------------------------------------------------------------------- |
-| `Director`          | A director of the company registered under the virtual office contract      |
-| `CompanyAlias`      | A trading name or alias used by the company                                 |
-| `NominatedRecipient`| A person authorised to receive mail and deliveries on behalf of the company |
+A contract contact (internally ContractContact) is a person or name registered on a customer's contract: a virtual office contract, or one whose plan requests identity or AML checks. Directors (ContractContactType Director) are the company's directors or beneficial owners and the people identity, address and AML checks run on; company aliases (CompanyAlias) are other company or trading names the customer receives mail under; nominated recipients (NominatedRecipient) are people authorised to receive the company's mail, each with forwarding addresses; the screened company (ScreenedCompany) is the customer's own company, screened against sanctions lists on plans that request AML checks. Staff use these records to match incoming mail and deliveries to the right contract. Every contact belongs to one contract: filter with coworkerContract_id and contractContactType to list one kind of contact on a contract.
 
 ContractContacts support Search, Get, Create, Update, Delete.
 
@@ -26,7 +16,7 @@ ContractContacts support Search, Get, Create, Update, Delete.
 | `nexudus contractcontacts list --page-number 2 --page-size 10 --agent` | Paginated list |
 | `nexudus contractcontacts list --order-by <property> --dir 0 --agent` | Sort results (0=asc, 1=desc) |
 | `nexudus contractcontacts get <id> --agent` | Get single contractcontact |
-| `nexudus contractcontacts create --coworker-contract-id <value> --full-name <value> --contract-contact-type <value> --aml-check-status <value> --agent` | Create contractcontact |
+| `nexudus contractcontacts create --coworker-contract-id <value> --full-name <value> --contract-contact-type <value> --agent` | Create contractcontact |
 | `nexudus contractcontacts update <id> --name "New Name" --agent` | Update contractcontact |
 | `nexudus contractcontacts delete <id> --yes --agent` | Delete contractcontact (no prompt) |
 
@@ -34,48 +24,57 @@ ContractContacts support Search, Get, Create, Update, Delete.
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `--coworker-contract-id` | long | ID of the coworker contract linked to this record |
+| `--coworker-contract-id` | long | ID of the customer contract this contact is registered on. Contacts are used on virtual office contracts and on contracts whose plan requests identity or AML checks, and the contract decides the contact's location and the customer who holds it. Set it when creating the contact; to register the same person on another contract, create a new contact there. |
 | `--coworker-contract-quantity` | int | Display value for CoworkerContract.Quantity. |
 | `--from-coworker-contract-quantity` | range | |
 | `--to-coworker-contract-quantity` | range | |
 | `--coworker-contract-floor-plan-desk-ids` | string | Display value for CoworkerContract.FloorPlanDeskIds. |
 | `--coworker-contract-floor-plan-desk-names` | string | Display value for CoworkerContract.FloorPlanDeskNames. |
 | `--coworker-contract-tariff-name` | string | Display value for CoworkerContract.Tariff.Name. |
-| `--coworker-id` | long | ID of the coworker linked to this record |
+| `--coworker-contract-tariff-is-virtual-office` | bool | Display value for CoworkerContract.Tariff.IsVirtualOffice. |
+| `--coworker-contract-tariff-request-aml-check` | bool | Display value for CoworkerContract.Tariff.RequestAmlCheck. |
+| `--coworker-contract-coworker-full-name` | string | Display value for CoworkerContract.Coworker.FullName. |
+| `--coworker-id` | long | Optional ID of the customer record that represents this contact. Contacts the customer adds from the portal are linked to the contract holder, and generating identity checks for a director whose Email differs from the linked customer's links the location's customer with the director's email instead, creating one when none exists. Identity checks are filed under this customer, or under the contract holder when it is empty. |
 | `--coworker-full-name` | string | Display value for Coworker.FullName. |
 | `--coworker-company-name` | string | Display value for Coworker.CompanyName. |
 | `--coworker-billing-name` | string | Display value for Coworker.BillingName. |
 | `--coworker-email` | string | Display value for Coworker.Email. |
 | `--coworker-active` | bool | Display value for Coworker.Active. |
-| `--email` | string | Email address of the contact. Used when the contact is not linked to a coworker record |
-| `--full-name` | string | Full name of the contact. Used when the contact is not linked to a coworker record |
-| `--date-of-birth` | DateTime | Date of birth. Used for identity verification purposes |
+| `--email` | string | Email address of a Director or NominatedRecipient. For a director it must be the person's own address: generating identity checks links the location's customer with this email, creating a customer and user account when none exists. Leave empty for a CompanyAlias or a ScreenedCompany. |
+| `--full-name` | string | Required. The person's full name for a Director or NominatedRecipient, the company or trading name for a CompanyAlias, or the registered company name for a ScreenedCompany; staff match the names on incoming mail against it. |
+| `--date-of-birth` | DateTime | Date of birth of a Director or NominatedRecipient, as a calendar date (the time is ignored). A director's details are incomplete without it, and AML screening sends it as the birth date. Not used for a CompanyAlias. |
 | `--from-date-of-birth` | range | |
 | `--to-date-of-birth` | range | |
-| `--address` | string | Street address |
-| `--post-code` | string | Post code |
-| `--city-name` | string | City name |
-| `--state` | string | State or province |
-| `--country-id` | long | ID of the country linked to this record |
+| `--address` | string | Street lines of a Director's home address. A director's details are incomplete until Address, CityName, State, PostCode and CountryId are all set. Nominated recipients keep their forwarding addresses in the Nexudus.VO.ForwardingAddresses custom field instead, and company aliases have no address. |
+| `--post-code` | string | Post or ZIP code of a Director's home address, up to 15 characters; required for complete director details. |
+| `--city-name` | string | City of a Director's home address, up to 50 characters; required for complete director details. |
+| `--state` | string | State, province or region of a Director's home address; required for complete director details. |
+| `--country-id` | long | ID of the country of a Director's home address; required for complete director details. |
 | `--country-name` | string | Display value for Country.Name. |
-| `--phone-number` | string | Phone number |
-| `--notes` | string | Optional notes or comments about this contract contact |
-| `--contract-contact-type` | enum | Role of this contact: Director (a company director), CompanyAlias (a trading name), or NominatedRecipient (authorised to receive mail on behalf of the company) |
-| `--aml-check-status` | enum | The AML check status for this contact |
-| `--aml-check-date` | DateTime | The date when the AML check was performed |
+| `--phone-number` | string | Optional phone number of a Director or NominatedRecipient. |
+| `--notes` | string | Optional internal staff notes about this contact; they are not shown to the customer. |
+| `--contract-contact-type` | enum | Kind of contact, which decides the details it needs. Director (the default) is a company director or beneficial owner: it needs a date of birth and a full home address, and identity, address and AML checks run on it. CompanyAlias is another company or trading name the customer receives mail under and needs only FullName. NominatedRecipient is a person authorised to receive the company's mail, with forwarding addresses in the Nexudus.VO.ForwardingAddresses custom field. ScreenedCompany is the customer's own company, created by the system for AML screening against sanctions lists: one per contract at most, with FullName, CountryId and RegistrationNumber, and no identity checks. |
+| `--aml-check-status` | enum | Read-only AML screening result for a Director or ScreenedCompany: NotStarted, Pending, Clear, PotentialMatch, ConfirmedMatch, Error or ManuallyCleared. Directors and the ScreenedCompany row are screened, and only when the contract's plan enables AML checks. Screening runs when identity checks are generated for the whole contract, when the customer starts it from the portal, or when staff re-run it; staff clear or confirm a potential match from the contract's AML checks. |
+| `--aml-check-date` | DateTime | Read-only UTC date and time the latest AML screening started. |
 | `--from-aml-check-date` | range | |
 | `--to-aml-check-date` | range | |
-| `--aml-open-sanctions-score` | decimal | The score from the open sanctions check |
+| `--aml-open-sanctions-score` | decimal | Read-only highest OpenSanctions match score from the latest screening, from 0 to 1. A score at or above the plan's AmlCheckScoreThreshold (0.7 when it is not set) makes the status PotentialMatch. |
 | `--from-aml-open-sanctions-score` | range | |
 | `--to-aml-open-sanctions-score` | range | |
-| `--aml-open-sanctions-response` | string | The response from the open sanctions check as JSON string |
-| `--aml-pappers-response` | string | The response from the Pappers AML check as TEXT string |
-| `--aml-pappers-status` | string | The status from the Pappers AML check |
-| `--aml-notes` | string | Notes related to the AML check. Customers cannot see this field, it's for internal use only |
-| `--aml-cleared-by` | string | The user who cleared the AML check |
-| `--aml-cleared-on` | DateTime | The date when the AML check was cleared |
+| `--aml-open-sanctions-response` | string | Read-only raw JSON response from the latest OpenSanctions screening, kept for staff review. |
+| `--aml-pappers-response` | string | Read-only raw JSON response from the latest Pappers company-officer search, kept for staff review. |
+| `--aml-pappers-status` | string | Read-only Pappers result. With a registered company selected on the contract: Verified (the director is a current officer in the stored registry record), NotAnOfficer (typed by hand and not in the record), or Registry (the ScreenedCompany row is the registered company itself). NotListed means no company was found in the registry, so staff review it. Older contracts without a selected company: Verified (the director is an officer of a company named like the customer's billing name), NoMatch, NotFound, NoBillingName (the customer has no billing name to compare), or CountryNotCovered. |
+| `--aml-notes` | string | Read-only AML notes: the error message when screening fails, or the staff note recorded when a match is confirmed. Not shown to the customer. |
+| `--aml-cleared-by` | string | Read-only email of the user who manually cleared the AML result. |
+| `--aml-cleared-on` | DateTime | Read-only UTC date and time the AML result was manually cleared. |
 | `--from-aml-cleared-on` | range | |
 | `--to-aml-cleared-on` | range | |
+| `--registry-officer-key` | string | Read-only key of the company registry officer this director was created from (a hash of the officer's name, date of birth and appointment date, since the registry has no officer ID). Empty for contacts typed by hand. |
+| `--role` | string | Optional role of a Director, as the company registry gives it in its own language (for example Director or Gérant). |
+| `--registry-date-of-birth` | string | Read-only date of birth of a Director as the company registry gives it: YYYY-MM-DD, or only YYYY-MM in registries that publish the month and year. AML screening uses it when DateOfBirth is empty. |
+| `--nationality-id` | long | Optional ID of the country of a Director's nationality, from the company registry when it gives one. AML screening sends it as the nationality. |
+| `--nationality-name` | string | Display value for Nationality.Name. |
+| `--registration-number` | string | Read-only company registration number of a ScreenedCompany, sent to AML screening. Empty for other contact types. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
@@ -94,55 +93,41 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `--coworker-contract-id` | long, required | ID of the coworker contract linked to this record |
-| `--coworker-id` | long | ID of the coworker linked to this record |
-| `--email` | string | Email address of the contact. Used when the contact is not linked to a coworker record |
-| `--full-name` | string, required | Full name of the contact. Used when the contact is not linked to a coworker record |
-| `--date-of-birth` | DateTime | Date of birth. Used for identity verification purposes |
-| `--address` | string | Street address |
-| `--post-code` | string | Post code |
-| `--city-name` | string | City name |
-| `--state` | string | State or province |
-| `--country-id` | long | ID of the country linked to this record |
-| `--phone-number` | string | Phone number |
-| `--notes` | string | Optional notes or comments about this contract contact |
-| `--contract-contact-type` | enum, required | Role of this contact: Director (a company director), CompanyAlias (a trading name), or NominatedRecipient (authorised to receive mail on behalf of the company) |
-| `--aml-check-status` | enum, required | The AML check status for this contact |
-| `--aml-check-date` | DateTime | The date when the AML check was performed |
-| `--aml-open-sanctions-score` | decimal | The score from the open sanctions check |
-| `--aml-open-sanctions-response` | string | The response from the open sanctions check as JSON string |
-| `--aml-pappers-response` | string | The response from the Pappers AML check as TEXT string |
-| `--aml-pappers-status` | string | The status from the Pappers AML check |
-| `--aml-notes` | string | Notes related to the AML check. Customers cannot see this field, it's for internal use only |
-| `--aml-cleared-by` | string | The user who cleared the AML check |
-| `--aml-cleared-on` | DateTime | The date when the AML check was cleared |
+| `--coworker-contract-id` | long, required | ID of the customer contract this contact is registered on. Contacts are used on virtual office contracts and on contracts whose plan requests identity or AML checks, and the contract decides the contact's location and the customer who holds it. Set it when creating the contact; to register the same person on another contract, create a new contact there. |
+| `--coworker-id` | long | Optional ID of the customer record that represents this contact. Contacts the customer adds from the portal are linked to the contract holder, and generating identity checks for a director whose Email differs from the linked customer's links the location's customer with the director's email instead, creating one when none exists. Identity checks are filed under this customer, or under the contract holder when it is empty. |
+| `--email` | string | Email address of a Director or NominatedRecipient. For a director it must be the person's own address: generating identity checks links the location's customer with this email, creating a customer and user account when none exists. Leave empty for a CompanyAlias or a ScreenedCompany. |
+| `--full-name` | string, required | Required. The person's full name for a Director or NominatedRecipient, the company or trading name for a CompanyAlias, or the registered company name for a ScreenedCompany; staff match the names on incoming mail against it. |
+| `--date-of-birth` | DateTime | Date of birth of a Director or NominatedRecipient, as a calendar date (the time is ignored). A director's details are incomplete without it, and AML screening sends it as the birth date. Not used for a CompanyAlias. |
+| `--address` | string | Street lines of a Director's home address. A director's details are incomplete until Address, CityName, State, PostCode and CountryId are all set. Nominated recipients keep their forwarding addresses in the Nexudus.VO.ForwardingAddresses custom field instead, and company aliases have no address. |
+| `--post-code` | string | Post or ZIP code of a Director's home address, up to 15 characters; required for complete director details. |
+| `--city-name` | string | City of a Director's home address, up to 50 characters; required for complete director details. |
+| `--state` | string | State, province or region of a Director's home address; required for complete director details. |
+| `--country-id` | long | ID of the country of a Director's home address; required for complete director details. |
+| `--phone-number` | string | Optional phone number of a Director or NominatedRecipient. |
+| `--notes` | string | Optional internal staff notes about this contact; they are not shown to the customer. |
+| `--contract-contact-type` | enum, required | Kind of contact, which decides the details it needs. Director (the default) is a company director or beneficial owner: it needs a date of birth and a full home address, and identity, address and AML checks run on it. CompanyAlias is another company or trading name the customer receives mail under and needs only FullName. NominatedRecipient is a person authorised to receive the company's mail, with forwarding addresses in the Nexudus.VO.ForwardingAddresses custom field. ScreenedCompany is the customer's own company, created by the system for AML screening against sanctions lists: one per contract at most, with FullName, CountryId and RegistrationNumber, and no identity checks. |
+| `--role` | string | Optional role of a Director, as the company registry gives it in its own language (for example Director or Gérant). |
+| `--nationality-id` | long | Optional ID of the country of a Director's nationality, from the company registry when it gives one. AML screening sends it as the nationality. |
 
 #### ContractContact update options
 
 | Option | Type | Description |
 | --- | --- | --- |
-| `--coworker-contract-id` | long | ID of the coworker contract linked to this record |
-| `--coworker-id` | long | ID of the coworker linked to this record |
-| `--email` | string | Email address of the contact. Used when the contact is not linked to a coworker record |
-| `--full-name` | string | Full name of the contact. Used when the contact is not linked to a coworker record |
-| `--date-of-birth` | DateTime | Date of birth. Used for identity verification purposes |
-| `--address` | string | Street address |
-| `--post-code` | string | Post code |
-| `--city-name` | string | City name |
-| `--state` | string | State or province |
-| `--country-id` | long | ID of the country linked to this record |
-| `--phone-number` | string | Phone number |
-| `--notes` | string | Optional notes or comments about this contract contact |
-| `--contract-contact-type` | enum | Role of this contact: Director (a company director), CompanyAlias (a trading name), or NominatedRecipient (authorised to receive mail on behalf of the company) |
-| `--aml-check-status` | enum | The AML check status for this contact |
-| `--aml-check-date` | DateTime | The date when the AML check was performed |
-| `--aml-open-sanctions-score` | decimal | The score from the open sanctions check |
-| `--aml-open-sanctions-response` | string | The response from the open sanctions check as JSON string |
-| `--aml-pappers-response` | string | The response from the Pappers AML check as TEXT string |
-| `--aml-pappers-status` | string | The status from the Pappers AML check |
-| `--aml-notes` | string | Notes related to the AML check. Customers cannot see this field, it's for internal use only |
-| `--aml-cleared-by` | string | The user who cleared the AML check |
-| `--aml-cleared-on` | DateTime | The date when the AML check was cleared |
+| `--coworker-contract-id` | long | ID of the customer contract this contact is registered on. Contacts are used on virtual office contracts and on contracts whose plan requests identity or AML checks, and the contract decides the contact's location and the customer who holds it. Set it when creating the contact; to register the same person on another contract, create a new contact there. |
+| `--coworker-id` | long | Optional ID of the customer record that represents this contact. Contacts the customer adds from the portal are linked to the contract holder, and generating identity checks for a director whose Email differs from the linked customer's links the location's customer with the director's email instead, creating one when none exists. Identity checks are filed under this customer, or under the contract holder when it is empty. |
+| `--email` | string | Email address of a Director or NominatedRecipient. For a director it must be the person's own address: generating identity checks links the location's customer with this email, creating a customer and user account when none exists. Leave empty for a CompanyAlias or a ScreenedCompany. |
+| `--full-name` | string | Required. The person's full name for a Director or NominatedRecipient, the company or trading name for a CompanyAlias, or the registered company name for a ScreenedCompany; staff match the names on incoming mail against it. |
+| `--date-of-birth` | DateTime | Date of birth of a Director or NominatedRecipient, as a calendar date (the time is ignored). A director's details are incomplete without it, and AML screening sends it as the birth date. Not used for a CompanyAlias. |
+| `--address` | string | Street lines of a Director's home address. A director's details are incomplete until Address, CityName, State, PostCode and CountryId are all set. Nominated recipients keep their forwarding addresses in the Nexudus.VO.ForwardingAddresses custom field instead, and company aliases have no address. |
+| `--post-code` | string | Post or ZIP code of a Director's home address, up to 15 characters; required for complete director details. |
+| `--city-name` | string | City of a Director's home address, up to 50 characters; required for complete director details. |
+| `--state` | string | State, province or region of a Director's home address; required for complete director details. |
+| `--country-id` | long | ID of the country of a Director's home address; required for complete director details. |
+| `--phone-number` | string | Optional phone number of a Director or NominatedRecipient. |
+| `--notes` | string | Optional internal staff notes about this contact; they are not shown to the customer. |
+| `--contract-contact-type` | enum | Kind of contact, which decides the details it needs. Director (the default) is a company director or beneficial owner: it needs a date of birth and a full home address, and identity, address and AML checks run on it. CompanyAlias is another company or trading name the customer receives mail under and needs only FullName. NominatedRecipient is a person authorised to receive the company's mail, with forwarding addresses in the Nexudus.VO.ForwardingAddresses custom field. ScreenedCompany is the customer's own company, created by the system for AML screening against sanctions lists: one per contract at most, with FullName, CountryId and RegistrationNumber, and no identity checks. |
+| `--role` | string | Optional role of a Director, as the company registry gives it in its own language (for example Director or Gérant). |
+| `--nationality-id` | long | Optional ID of the country of a Director's nationality, from the company registry when it gives one. AML screening sends it as the nationality. |
 
 #### ContractContact PII fields
 
@@ -150,6 +135,7 @@ In non-interactive mode, these fields are tokenized in output. You can pass thos
 
 | Option | Category | Token example |
 | --- | --- | --- |
+| `--coworker-contract-coworker-full-name` | `NAME` | `«PII:NAME:a3f2b1c9»` |
 | `--coworker-full-name` | `NAME` | `«PII:NAME:a3f2b1c9»` |
 | `--coworker-company-name` | `NAME` | `«PII:NAME:a3f2b1c9»` |
 | `--coworker-billing-name` | `NAME` | `«PII:NAME:a3f2b1c9»` |
@@ -165,7 +151,7 @@ In non-interactive mode, these fields are tokenized in output. You can pass thos
 
 Example:
 
-`nexudus contractcontacts update <id> --coworker-full-name "«PII:NAME:a3f2b1c9»" --agent`
+`nexudus contractcontacts update <id> --coworker-contract-coworker-full-name "«PII:NAME:a3f2b1c9»" --agent`
 
 ### ContractContact (key fields)
 
@@ -176,6 +162,5 @@ Example:
 | Option | Valid values |
 | ------ | ------------ |
 | `--contract-contact-type` | `1` Director, `2` CompanyAlias, `3` NominatedRecipient |
-| `--aml-check-status` | `0` NotStarted, `1` Pending, `2` Clear, `3` PotentialMatch, `4` ConfirmedMatch, `5` Error, `6` ManuallyCleared |
 
 <!-- END:GENERATED entity=ContractContacts -->

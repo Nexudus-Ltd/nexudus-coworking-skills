@@ -25,6 +25,7 @@ Charges support Search, Get, Create, Update, Delete.
 | Option | Type | Description |
 | --- | --- | --- |
 | `--coworker-id` | long | ID of the customer billed for this charge; the customer's invoicing location controls access. |
+| `--coworker-full-name` | string | Display value for Coworker.FullName. |
 | `--business-id` | long | ID of the location that issued this charge and whose currency applies. |
 | `--business-name` | string | Display value for Business.Name. |
 | `--business-currency-code` | string | Display value for Business.Currency.Code. |
@@ -144,6 +145,18 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--booking-unique-id` | string | System-maintained GUID of the booking that generated this charge, when applicable. |
 | `--repeat-from` | DateTime | Optional UTC date and time from which this recurring charge may be invoiced. |
 | `--repeat-until` | DateTime | Optional UTC date and time after which this recurring charge must stop being invoiced. |
+
+#### Charge PII fields
+
+In non-interactive mode, these fields are tokenized in output. You can pass those tokens back into create/update options and the CLI resolves them before sending API requests.
+
+| Option | Category | Token example |
+| --- | --- | --- |
+| `--coworker-full-name` | `NAME` | `«PII:NAME:a3f2b1c9»` |
+
+Example:
+
+`nexudus charges update <id> --coworker-full-name "«PII:NAME:a3f2b1c9»" --agent`
 
 ### Charge (key fields)
 

@@ -89,6 +89,11 @@ Users support Search, Get, Create, Update, Delete.
 | `--on-virtual-office-delivery-preference-update` | bool | Whether to notify this user when a virtual-office customer updates delivery preferences. |
 | `--on-identity-check-update` | bool | Whether to notify this user when a customer's identity-check status changes. |
 | `--on-contract-indexation` | bool | Whether to send this user the daily price indexation digest (steps applied, steps coming up) for the locations they manage. |
+| `--on-workflow-errors` | bool | Whether to email this user when a workflow run that started on its own (schedule, webhook, form, record change...) fails, or when a record change trigger switches itself off, at the locations they manage. |
+| `--on-webhook-deactivated` | bool | Whether to email this user when Nexudus switches off a webhook of the locations they manage after repeated delivery failures. |
+| `--on-billing-problems` | bool | Whether to email this user when Needs attention finds a new billing problem at the locations they manage: contracts that stopped invoicing, automatic payments, booking charges or customer processing failing, invoices not reaching the accounting system, e-invoices not sent. |
+| `--on-attention-digest` | bool | Whether to send this user the Monday summary of Needs attention (what is still broken, what was fixed last week, housekeeping to tidy up) for the locations they manage. |
+| `--on-marketing-results` | bool | Whether to email this user, on the 1st of each month, the online sales and the extra revenue each marketing tool brought in compared with its comparison group, for the locations they manage. Only administrators and users with the MarketingImpact-Read role receive it. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
@@ -158,6 +163,11 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--on-virtual-office-delivery-preference-update` | bool | Whether to notify this user when a virtual-office customer updates delivery preferences. |
 | `--on-identity-check-update` | bool | Whether to notify this user when a customer's identity-check status changes. |
 | `--on-contract-indexation` | bool | Whether to send this user the daily price indexation digest (steps applied, steps coming up) for the locations they manage. |
+| `--on-workflow-errors` | bool | Whether to email this user when a workflow run that started on its own (schedule, webhook, form, record change...) fails, or when a record change trigger switches itself off, at the locations they manage. |
+| `--on-webhook-deactivated` | bool | Whether to email this user when Nexudus switches off a webhook of the locations they manage after repeated delivery failures. |
+| `--on-billing-problems` | bool | Whether to email this user when Needs attention finds a new billing problem at the locations they manage: contracts that stopped invoicing, automatic payments, booking charges or customer processing failing, invoices not reaching the accounting system, e-invoices not sent. |
+| `--on-attention-digest` | bool | Whether to send this user the Monday summary of Needs attention (what is still broken, what was fixed last week, housekeeping to tidy up) for the locations they manage. |
+| `--on-marketing-results` | bool | Whether to email this user, on the 1st of each month, the online sales and the extra revenue each marketing tool brought in compared with its comparison group, for the locations they manage. Only administrators and users with the MarketingImpact-Read role receive it. |
 
 #### User update options
 
@@ -214,6 +224,11 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--on-virtual-office-delivery-preference-update` | bool | Whether to notify this user when a virtual-office customer updates delivery preferences. |
 | `--on-identity-check-update` | bool | Whether to notify this user when a customer's identity-check status changes. |
 | `--on-contract-indexation` | bool | Whether to send this user the daily price indexation digest (steps applied, steps coming up) for the locations they manage. |
+| `--on-workflow-errors` | bool | Whether to email this user when a workflow run that started on its own (schedule, webhook, form, record change...) fails, or when a record change trigger switches itself off, at the locations they manage. |
+| `--on-webhook-deactivated` | bool | Whether to email this user when Nexudus switches off a webhook of the locations they manage after repeated delivery failures. |
+| `--on-billing-problems` | bool | Whether to email this user when Needs attention finds a new billing problem at the locations they manage: contracts that stopped invoicing, automatic payments, booking charges or customer processing failing, invoices not reaching the accounting system, e-invoices not sent. |
+| `--on-attention-digest` | bool | Whether to send this user the Monday summary of Needs attention (what is still broken, what was fixed last week, housekeeping to tidy up) for the locations they manage. |
+| `--on-marketing-results` | bool | Whether to email this user, on the 1st of each month, the online sales and the extra revenue each marketing tool brought in compared with its comparison group, for the locations they manage. Only administrators and users with the MarketingImpact-Read role receive it. |
 
 #### User PII fields
 

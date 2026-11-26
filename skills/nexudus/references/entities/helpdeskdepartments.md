@@ -29,6 +29,7 @@ HelpDeskDepartments support Search, Get, Create, Update, Delete.
 | `--description` | string | Required localized text explaining the purpose or scope of this support department. |
 | `--active` | bool | Whether customers can select this support department when submitting a support ticket; inactive departments are not offered to customers. |
 | `--task-list-id` | long | Optional ID of the task list automatically added to the customer when a ticket is created or updated for this support department. |
+| `--task-list-name` | string | Display value for TaskList.Name. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |

@@ -46,7 +46,13 @@ CoworkerContracts support Search, Get, Create, Update, Delete.
 | `--to-tariff-price` | range | |
 | `--tariff-currency-code` | string | Display value for Tariff.Currency.Code. |
 | `--tariff-is-virtual-office` | bool | Display value for Tariff.IsVirtualOffice. |
-| `--next-tariff-id` | long | ID of the plan scheduled to replace the current plan at a future renewal; leave empty when no change is scheduled. |
+| `--tariff-request-aml-check` | bool | Display value for Tariff.RequestAmlCheck. |
+| `--tariff-aml-check-open-sanctions-enabled` | bool | Display value for Tariff.AmlCheckOpenSanctionsEnabled. |
+| `--tariff-aml-check-pappers-enabled` | bool | Display value for Tariff.AmlCheckPappersEnabled. |
+| `--tariff-request-identity-check` | bool | Display value for Tariff.RequestIdentityCheck. |
+| `--tariff-request-address-identity-check` | bool | Display value for Tariff.RequestAddressIdentityCheck. |
+| `--tariff-wait-for-identity-checks-to-activate` | bool | Display value for Tariff.WaitForIdentityChecksToActivate. |
+| `--next-tariff-id` | long | ID of the plan the contract renews on; a new contract has its own plan here. Set another plan's ID to move the contract to it at the next renewal, or the contract's own tariffId to cancel a scheduled change. Null means the contract does not renew: it ends at its next invoice (renewalDate), so never send null to cancel a plan change. Leave it out of an update to keep it as it is. |
 | `--next-tariff-name` | string | Display value for NextTariff.Name. |
 | `--notes` | string | Free-text internal notes about this customer contract. |
 | `--start-date` | DateTime | Date when the contract begins; it is used to calculate billing and any minimum contract term. |
@@ -105,6 +111,20 @@ CoworkerContracts support Search, Get, Create, Update, Delete.
 | `--address-checks-due-on` | DateTime | Optional UTC date when address verification is due for this contract. |
 | `--from-address-checks-due-on` | range | |
 | `--to-address-checks-due-on` | range | |
+| `--company-registry-country-code` | string | Read-only ISO country code (for example GB or FR) of the registered company selected for this contract from the company registry (Pappers). Empty when no company has been selected. Staff change the company with the SELECT_COMPANY command. |
+| `--company-registry-number` | string | Read-only registration number of the selected registered company in its country's company registry. Empty when no company has been selected. |
+| `--company-registry-name` | string | Read-only legal name of the selected registered company, as the company registry gave it when it was selected or last refreshed. |
+| `--company-registry-checked-on` | DateTime | Read-only UTC date and time the company registry record was last read for this contract. |
+| `--from-company-registry-checked-on` | range | |
+| `--to-company-registry-checked-on` | range | |
+| `--directors-submitted-on` | DateTime | Read-only UTC date and time the customer (or staff) submitted the directors' emails for this contract. Empty while the contract still waits for them. |
+| `--from-directors-submitted-on` | range | |
+| `--to-directors-submitted-on` | range | |
+| `--company-verification-requested-on` | DateTime | Read-only UTC date and time the customer was last emailed to confirm their company and add their directors' emails. |
+| `--from-company-verification-requested-on` | range | |
+| `--to-company-verification-requested-on` | range | |
+| `--directors-team-id` | long | Read-only ID of the team created when the customer submitted their directors on a plan that is not a virtual office: the contract holder pays for and administers it, and each director is a member. |
+| `--directors-team-name` | string | Display value for DirectorsTeam.Name. |
 | `--proposal-unique-id` | string | Integration-managed identifier of the source proposal; it is read-only and cannot be changed through contract administration. |
 | `--proposal-contract-unique-id` | string | Integration-managed identifier of the related proposal contract; it is read-only and cannot be changed through contract administration. |
 | `--course-member-unique-id` | string | Integration-managed identifier of the related course member; it is read-only and cannot be changed through contract administration. |
@@ -119,11 +139,11 @@ CoworkerContracts support Search, Get, Create, Update, Delete.
 | `--from-price-with-products` | range | |
 | `--to-price-with-products` | range | |
 | `--po-box-number` | string | Post-office box number associated with this contract. |
-| `--in-paused-period` | bool | Whether the contract is currently within a recorded pause period; it is calculated from pause-period records. |
-| `--in-paused-period-from` | DateTime | Calculated UTC start of the active or upcoming pause period; manage pause records instead. |
+| `--in-paused-period` | bool | Whether the contract is currently frozen (within a recorded freeze period); it is calculated from freeze-period records. Frozen is not paused: a paused contract is one with no next invoice date (RenewalDate is empty). |
+| `--in-paused-period-from` | DateTime | Calculated UTC start of the active or upcoming freeze period; use the Freeze (PAUSE_CONTRACT) and Unfreeze (RESUME_CONTRACT) commands instead. |
 | `--from-in-paused-period-from` | range | |
 | `--to-in-paused-period-from` | range | |
-| `--in-paused-period-until` | DateTime | Calculated UTC end of the active or upcoming pause period; manage pause records instead. |
+| `--in-paused-period-until` | DateTime | Calculated UTC end of the active or upcoming freeze period; use the Freeze (PAUSE_CONTRACT) and Unfreeze (RESUME_CONTRACT) commands instead. |
 | `--from-in-paused-period-until` | range | |
 | `--to-in-paused-period-until` | range | |
 | `--indexation-rule-id` | long | ID of the indexation rule that steps this contract's unit price on each step date for as long as the contract is active. The rule can belong to any location. The first step copies the plan price into the contract's own unit price when it had none, and the contract then no longer follows plan price changes. A contract with a unit price override cannot schedule a different next plan. |
@@ -187,7 +207,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--issued-by-id` | long, required | ID of the location that issued this contract; it is supplied from the agent's current location context. |
 | `--coworker-id` | long, required | ID of the customer this contract belongs to; a customer with an active contract is a Member, while one without an active contract is a Contact. |
 | `--tariff-id` | long, required | ID of the plan assigned to this contract; its billing interval, price override rules, policies, and plan-based access or eligibility govern the customer. |
-| `--next-tariff-id` | long | ID of the plan scheduled to replace the current plan at a future renewal; leave empty when no change is scheduled. |
+| `--next-tariff-id` | long | ID of the plan the contract renews on; a new contract has its own plan here. Set another plan's ID to move the contract to it at the next renewal, or the contract's own tariffId to cancel a scheduled change. Null means the contract does not renew: it ends at its next invoice (renewalDate), so never send null to cancel a plan change. Leave it out of an update to keep it as it is. |
 | `--notes` | string | Free-text internal notes about this customer contract. |
 | `--start-date` | DateTime | Date when the contract begins; it is used to calculate billing and any minimum contract term. |
 | `--billing-day` | int, required | Day of each month to bill this contract, from 1 through 28; scheduled monthly price changes must use this day. |
@@ -232,7 +252,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--issued-by-id` | long | ID of the location that issued this contract; it is supplied from the agent's current location context. |
 | `--coworker-id` | long | ID of the customer this contract belongs to; a customer with an active contract is a Member, while one without an active contract is a Contact. |
 | `--tariff-id` | long | ID of the plan assigned to this contract; its billing interval, price override rules, policies, and plan-based access or eligibility govern the customer. |
-| `--next-tariff-id` | long | ID of the plan scheduled to replace the current plan at a future renewal; leave empty when no change is scheduled. |
+| `--next-tariff-id` | long | ID of the plan the contract renews on; a new contract has its own plan here. Set another plan's ID to move the contract to it at the next renewal, or the contract's own tariffId to cancel a scheduled change. Null means the contract does not renew: it ends at its next invoice (renewalDate), so never send null to cancel a plan change. Leave it out of an update to keep it as it is. |
 | `--notes` | string | Free-text internal notes about this customer contract. |
 | `--start-date` | DateTime | Date when the contract begins; it is used to calculate billing and any minimum contract term. |
 | `--billing-day` | int | Day of each month to bill this contract, from 1 through 28; scheduled monthly price changes must use this day. |

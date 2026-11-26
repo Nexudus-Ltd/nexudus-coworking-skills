@@ -270,8 +270,12 @@ Before working with an entity, load its reference file for full details (command
 | AdminAgentMessage | `adminagentmessages` | list, get, create, update, delete | [adminagentmessages.md](./references/entities/adminagentmessages.md) |
 | AdminAgentSession | `adminagentsessions` | list, get, create, update, delete | [adminagentsessions.md](./references/entities/adminagentsessions.md) |
 | AdminAgentSessionParticipant | `adminagentsessionparticipants` | list, get, create, update, delete | [adminagentsessionparticipants.md](./references/entities/adminagentsessionparticipants.md) |
+| AiAgent | `aiagents` | list, get, create, update, delete | [aiagents.md](./references/entities/aiagents.md) |
+| AiAgentConnection | `aiagentconnections` | list, get, create, update, delete | [aiagentconnections.md](./references/entities/aiagentconnections.md) |
+| AiAgentMemory | `aiagentmemories` | list, get, create, update, delete | [aiagentmemories.md](./references/entities/aiagentmemories.md) |
 | AiChannelSession | `aichannelsessions` | list, get, create, update, delete | [aichannelsessions.md](./references/entities/aichannelsessions.md) |
 | Application | `applications` | list, get, create, update, delete | [applications.md](./references/entities/applications.md) |
+| AttentionItem | `attentionitems` | list, get, update | [attentionitems.md](./references/entities/attentionitems.md) |
 | AudioFile | `audiofiles` | list, get, create, update, delete | [audiofiles.md](./references/entities/audiofiles.md) |
 | AuditTrailEntry | `audittrailentries` | list, get | [audittrailentries.md](./references/entities/audittrailentries.md) |
 | AutomationTile | `automationtiles` | list, get, create, update, delete | [automationtiles.md](./references/entities/automationtiles.md) |
@@ -297,10 +301,12 @@ Before working with an entity, load its reference file for full details (command
 | CalendarEventCategory | `calendareventcategories` | list, get, create, update, delete | [calendareventcategories.md](./references/entities/calendareventcategories.md) |
 | CancelledBooking | `cancelledbookings` | list, get, create, update, delete | [cancelledbookings.md](./references/entities/cancelledbookings.md) |
 | CannedResponse | `cannedresponses` | list, get, create, update, delete | [cannedresponses.md](./references/entities/cannedresponses.md) |
+| CfdiDocument | `cfdidocuments` | list, get, create, update | [cfdidocuments.md](./references/entities/cfdidocuments.md) |
 | Charge | `charges` | list, get, create, update, delete | [charges.md](./references/entities/charges.md) |
 | ChatRoom | `chatrooms` | list, get, create, update, delete | [chatrooms.md](./references/entities/chatrooms.md) |
 | ChatUserMessage | `chatusermessages` | list, get, create, update, delete | [chatusermessages.md](./references/entities/chatusermessages.md) |
 | Checkin | `checkins` | list, get, create, update, delete | [checkins.md](./references/entities/checkins.md) |
+| CheckoutSession | `checkoutsessions` | list, get, update, delete | [checkoutsessions.md](./references/entities/checkoutsessions.md) |
 | CommunityGroup | `communitygroups` | list, get, create, update, delete | [communitygroups.md](./references/entities/communitygroups.md) |
 | CommunityMessage | `communitymessages` | list, get, create, update, delete | [communitymessages.md](./references/entities/communitymessages.md) |
 | CommunityMessageLike | `communitymessagelikes` | list, get, create, update, delete | [communitymessagelikes.md](./references/entities/communitymessagelikes.md) |
@@ -363,6 +369,10 @@ Before working with an entity, load its reference file for full details (command
 | Currency | `currencies` | list, get | [currencies.md](./references/entities/currencies.md) |
 | CustomField | `customfields` | list, get, create, update, delete | [customfields.md](./references/entities/customfields.md) |
 | DataFile | `datafiles` | list, get, create, update, delete | [datafiles.md](./references/entities/datafiles.md) |
+| DatevAccount | `datevaccounts` | list, get, create, update | [datevaccounts.md](./references/entities/datevaccounts.md) |
+| DatevDebtor | `datevdebtors` | list, get, create, update | [datevdebtors.md](./references/entities/datevdebtors.md) |
+| DatevTransfer | `datevtransfers` | list, get, create, update | [datevtransfers.md](./references/entities/datevtransfers.md) |
+| DatevTransferItem | `datevtransferitems` | list, get, create, update | [datevtransferitems.md](./references/entities/datevtransferitems.md) |
 | DiscountCode | `discountcodes` | list, get, create, update, delete | [discountcodes.md](./references/entities/discountcodes.md) |
 | DocumentTemplate | `documenttemplates` | list, get, create, update, delete | [documenttemplates.md](./references/entities/documenttemplates.md) |
 | EloxxLockersAudit | `eloxxlockersaudits` | list, get, create, update, delete | [eloxxlockersaudits.md](./references/entities/eloxxlockersaudits.md) |
@@ -410,7 +420,15 @@ Before working with an entity, load its reference file for full details (command
 | LedgerEntry | `ledgerentries` | list, get | [ledgerentries.md](./references/entities/ledgerentries.md) |
 | LegalContentAudit | `legalcontentaudits` | list, get, create, update, delete | [legalcontentaudits.md](./references/entities/legalcontentaudits.md) |
 | LogEntry | `logentries` | list, get | [logentries.md](./references/entities/logentries.md) |
+| MarketingAudience | `marketingaudiences` | list, get, create, update, delete | [marketingaudiences.md](./references/entities/marketingaudiences.md) |
+| MarketingAudienceMember | `marketingaudiencemembers` | list, get | [marketingaudiencemembers.md](./references/entities/marketingaudiencemembers.md) |
+| MarketingCampaign | `marketingcampaigns` | list, get, create, update, delete | [marketingcampaigns.md](./references/entities/marketingcampaigns.md) |
+| MarketingCampaignVariant | `marketingcampaignvariants` | list, get, create, update, delete | [marketingcampaignvariants.md](./references/entities/marketingcampaignvariants.md) |
+| MarketingPromo | `marketingpromos` | list, get, create, update, delete | [marketingpromos.md](./references/entities/marketingpromos.md) |
+| MarketingSuppression | `marketingsuppressions` | list, get, update | [marketingsuppressions.md](./references/entities/marketingsuppressions.md) |
+| MarketingTouch | `marketingtouches` | list, get, update | [marketingtouches.md](./references/entities/marketingtouches.md) |
 | MarketPlaceApplication | `marketplaceapplications` | list, get, create, update, delete | [marketplaceapplications.md](./references/entities/marketplaceapplications.md) |
+| McpConnection | `mcpconnections` | list, get, create, update, delete | [mcpconnections.md](./references/entities/mcpconnections.md) |
 | MsOfficeAdminCalendar | `msofficeadmincalendars` | list, get, create, update, delete | [msofficeadmincalendars.md](./references/entities/msofficeadmincalendars.md) |
 | NewsLetter | `newsletters` | list, get, create, update, delete | [newsletters.md](./references/entities/newsletters.md) |
 | NewsLetterSubscriber | `newslettersubscribers` | list, get, create, update, delete | [newslettersubscribers.md](./references/entities/newslettersubscribers.md) |

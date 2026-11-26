@@ -350,7 +350,7 @@ Example:
 | Option | Valid values |
 | ------ | ------------ |
 | `--visited-help-items` | `1` WelcomePage, `2` GridPage, `4` EditPage, `8` SettingsPage, `16` HelpPage |
-| `--default-language` | `1` EnglishUS, `2` Spanish, `3` EnglishUK |
+| `--default-language` | `1` EnglishUS, `2` Spanish, `3` EnglishUK, `4` French |
 | `--venue-type` | `1` BusinessCenter, `2` CorporateOffice, `3` CoworkingSpace, `4` Hotel, `5` InformalOffice, `6` Studio, `7` Other |
 | `--floor-space-unit` | `1` SqFt, `2` SqMt |
 | `--passport-members` | `1` Everyone, `2` RegisteredUsers, `3` RegisteredWithMySpaceUsers, `4` NoOne |

@@ -2,7 +2,7 @@
 
 <!-- BEGIN:GENERATED entity=TemplateFiles -->
 
-A **TemplateFile** represents a file asset (HTML, CSS, JavaScript, or image) used in website templates and email templates. Template files control the visual appearance and layout of customer-facing pages.
+A TemplateFile represents a file asset (HTML, CSS, JavaScript, or image) used in website templates and email templates. Template files control the visual appearance and layout of customer-facing pages.
 
 TemplateFiles support Search, Get, Create, Update, Delete.
 
@@ -40,6 +40,7 @@ TemplateFiles support Search, Get, Create, Update, Delete.
 | `--is-custom` | bool | Whether is custom is enabled |
 | `--theme-name` | string | Display name of the linked theme (read-only) |
 | `--file-contents` | string | The file contents value for this template file |
+| `--editor-design` | string | Document Designer envelope (JSON) for invoice.htm and statement.htm built in the designer; FileContents holds the compiled page. Empty for files edited as code. Managed by invoice_template_manage; do not edit by hand. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
@@ -71,6 +72,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--visibility` | enum, required | The visibility value for this template file |
 | `--password` | string | The password value for this template file |
 | `--file-contents` | string | The file contents value for this template file |
+| `--editor-design` | string | Document Designer envelope (JSON) for invoice.htm and statement.htm built in the designer; FileContents holds the compiled page. Empty for files edited as code. Managed by invoice_template_manage; do not edit by hand. |
 
 #### TemplateFile update options
 
@@ -89,6 +91,7 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--visibility` | enum | The visibility value for this template file |
 | `--password` | string | The password value for this template file |
 | `--file-contents` | string | The file contents value for this template file |
+| `--editor-design` | string | Document Designer envelope (JSON) for invoice.htm and statement.htm built in the designer; FileContents holds the compiled page. Empty for files edited as code. Managed by invoice_template_manage; do not edit by hand. |
 
 #### TemplateFile enum values
 

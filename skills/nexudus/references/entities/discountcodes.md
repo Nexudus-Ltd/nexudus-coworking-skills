@@ -65,6 +65,7 @@ DiscountCodes support Search, Get, Create, Update, Delete.
 | `--expires-in` | int | How many ExpirationType periods a customer keeps the discount after claiming it, so 3 with ExpirationType Month expires it three months after the claim. The expiry date is stamped on the customer's claim, so changing this does not affect earlier claims. Leave empty so claimed codes never expire on their own |
 | `--from-expires-in` | range | |
 | `--to-expires-in` | range | |
+| `--is-generated` | bool | True for personal single-use codes issued by marketing tools and campaigns from a template code. Hidden from the discount code list by default; never edit them by hand. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |

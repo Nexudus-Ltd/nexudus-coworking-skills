@@ -102,7 +102,7 @@ Example:
 
 | Option | Valid values |
 | ------ | ------------ |
-| `--channel` | `1` Chat, `2` Api |
+| `--channel` | `1` Chat, `2` Api, `3` Agent |
 | `--status` | `1` Active, `2` Completed, `3` Abandoned, `4` Deleted |
 | `--mode` | `1` Agent, `2` Chat |
 

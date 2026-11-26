@@ -119,6 +119,6 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | Option | Valid values |
 | ------ | ------------ |
 | `--severity` | `1` Low, `2` Medium, `3` High |
-| `--message-type` | `1` Issue, `2` Announcement |
+| `--message-type` | `1` Issue, `2` Announcement, `3` Access_Control_Issue, `4` Setup_Notice |
 
 <!-- END:GENERATED entity=SystemNotifications -->

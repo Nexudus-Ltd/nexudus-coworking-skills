@@ -371,7 +371,7 @@ nexudus resources create ... --time-slots @timeslots.json --agent
 
 | Option | Valid values |
 | ------ | ------------ |
-| `--system-resource-type` | `1` MeetingRoom, `2` HotDesk, `3` PrivateOffice, `4` EventSpace, `5` Lab, `6` Kitchen, `7` TreatmentRoom, `9` StorageUnit, `10` Machine, `11` DayPass, `12` PhoneBooth, `99` Other |
+| `--system-resource-type` | `1` MeetingRoom, `2` HotDesk, `3` PrivateOffice, `4` EventSpace, `5` Lab, `6` Kitchen, `7` TreatmentRoom, `9` StorageUnit, `10` Machine, `11` DayPass, `12` PhoneBooth, `13` Studio, `14` CarPark, `99` Other |
 | `--cancellation-fee-type` | `1` Absolute, `2` Percentage |
 
 <!-- END:GENERATED entity=Resources -->

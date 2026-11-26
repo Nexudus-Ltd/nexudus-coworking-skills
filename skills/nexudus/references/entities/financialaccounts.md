@@ -29,6 +29,10 @@ FinancialAccounts support Search, Get, Create, Update, Delete.
 | `--code` | string | Required accounting reference code, up to 50 characters and unique within the location; it can match an external accounting system's account code. |
 | `--description` | string | Optional free-text explanation of this account's purpose, up to 254 characters. |
 | `--account-type` | enum | Category that controls the account's use: Sales (1) for revenue, Payments (2) for incoming payments, or Deposits (3) for security deposits; defaults to Sales. |
+| `--cfdi-product-code` | string | Mexican invoicing (CFDI) only: SAT product or service code (c_ClaveProdServ, 8 digits) stamped on invoice lines that use this account. Chosen by the operator from the official SAT catalogue; empty means the location default applies. |
+| `--cfdi-product-description` | string | Official SAT catalogue description of CfdiProductCode, stored by Nexudus when the code is saved. Read-only. |
+| `--cfdi-unit-code` | string | Mexican invoicing (CFDI) only: SAT unit code (c_ClaveUnidad, e.g. E48 for a service unit) stamped on invoice lines that use this account. Chosen by the operator from the official SAT catalogue; empty means the location default applies. |
+| `--cfdi-unit-description` | string | Official SAT catalogue description of CfdiUnitCode, stored by Nexudus when the code is saved. Read-only. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
@@ -52,6 +56,8 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--code` | string, required | Required accounting reference code, up to 50 characters and unique within the location; it can match an external accounting system's account code. |
 | `--description` | string | Optional free-text explanation of this account's purpose, up to 254 characters. |
 | `--account-type` | enum, required | Category that controls the account's use: Sales (1) for revenue, Payments (2) for incoming payments, or Deposits (3) for security deposits; defaults to Sales. |
+| `--cfdi-product-code` | string | Mexican invoicing (CFDI) only: SAT product or service code (c_ClaveProdServ, 8 digits) stamped on invoice lines that use this account. Chosen by the operator from the official SAT catalogue; empty means the location default applies. |
+| `--cfdi-unit-code` | string | Mexican invoicing (CFDI) only: SAT unit code (c_ClaveUnidad, e.g. E48 for a service unit) stamped on invoice lines that use this account. Chosen by the operator from the official SAT catalogue; empty means the location default applies. |
 
 #### FinancialAccount update options
 
@@ -62,6 +68,8 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--code` | string | Required accounting reference code, up to 50 characters and unique within the location; it can match an external accounting system's account code. |
 | `--description` | string | Optional free-text explanation of this account's purpose, up to 254 characters. |
 | `--account-type` | enum | Category that controls the account's use: Sales (1) for revenue, Payments (2) for incoming payments, or Deposits (3) for security deposits; defaults to Sales. |
+| `--cfdi-product-code` | string | Mexican invoicing (CFDI) only: SAT product or service code (c_ClaveProdServ, 8 digits) stamped on invoice lines that use this account. Chosen by the operator from the official SAT catalogue; empty means the location default applies. |
+| `--cfdi-unit-code` | string | Mexican invoicing (CFDI) only: SAT unit code (c_ClaveUnidad, e.g. E48 for a service unit) stamped on invoice lines that use this account. Chosen by the operator from the official SAT catalogue; empty means the location default applies. |
 
 ### FinancialAccount (key fields)
 

@@ -16,7 +16,7 @@ RecordCreationWorkflows support Search, Get, Create, Update, Delete.
 | `nexudus recordcreationworkflows list --page-number 2 --page-size 10 --agent` | Paginated list |
 | `nexudus recordcreationworkflows list --order-by <property> --dir 0 --agent` | Sort results (0=asc, 1=desc) |
 | `nexudus recordcreationworkflows get <id> --agent` | Get single recordcreationworkflow |
-| `nexudus recordcreationworkflows create --business-id <value> --name <value> --entity-domain <value> --entity-type <value> --status <value> --source-type <value> --created-by-user-id <value> --updated-by-user-id <value> --agent` | Create recordcreationworkflow |
+| `nexudus recordcreationworkflows create --business-id <value> --name <value> --status <value> --source-type <value> --created-by-user-id <value> --updated-by-user-id <value> --agent` | Create recordcreationworkflow |
 | `nexudus recordcreationworkflows update <id> --name "New Name" --agent` | Update recordcreationworkflow |
 | `nexudus recordcreationworkflows delete <id> --yes --agent` | Delete recordcreationworkflow (no prompt) |
 
@@ -27,8 +27,9 @@ RecordCreationWorkflows support Search, Get, Create, Update, Delete.
 | `--business-id` | long | ID of the business that owns this workflow |
 | `--name` | string | Display name of the workflow |
 | `--description` | string | Optional description of the workflow |
-| `--entity-domain` | string | Domain of the entity created by this workflow |
-| `--entity-type` | string | Type of entity created by this workflow |
+| `--entity-domain` | string | Domain of the entity created by this workflow; null for an action-only workflow (Kind Actions) |
+| `--entity-type` | string | Type of entity created by this workflow; null for an action-only workflow (Kind Actions) |
+| `--kind` | enum | Whether the workflow creates a record (RecordCreation) or only runs actions (Actions, an automation with no record of its own). Set from the definition when the workflow is created; read-only. |
 | `--status` | enum | Current lifecycle status of the workflow |
 | `--source-type` | enum | How this workflow was originally created |
 | `--source-key` | string | Stable key of the source template |
@@ -63,8 +64,8 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--business-id` | long, required | ID of the business that owns this workflow |
 | `--name` | string, required | Display name of the workflow |
 | `--description` | string | Optional description of the workflow |
-| `--entity-domain` | string, required | Domain of the entity created by this workflow |
-| `--entity-type` | string, required | Type of entity created by this workflow |
+| `--entity-domain` | string | Domain of the entity created by this workflow; null for an action-only workflow (Kind Actions) |
+| `--entity-type` | string | Type of entity created by this workflow; null for an action-only workflow (Kind Actions) |
 | `--status` | enum, required | Current lifecycle status of the workflow |
 | `--source-type` | enum, required | How this workflow was originally created |
 | `--source-key` | string | Stable key of the source template |
@@ -82,8 +83,8 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--business-id` | long | ID of the business that owns this workflow |
 | `--name` | string | Display name of the workflow |
 | `--description` | string | Optional description of the workflow |
-| `--entity-domain` | string | Domain of the entity created by this workflow |
-| `--entity-type` | string | Type of entity created by this workflow |
+| `--entity-domain` | string | Domain of the entity created by this workflow; null for an action-only workflow (Kind Actions) |
+| `--entity-type` | string | Type of entity created by this workflow; null for an action-only workflow (Kind Actions) |
 | `--status` | enum | Current lifecycle status of the workflow |
 | `--source-type` | enum | How this workflow was originally created |
 | `--source-key` | string | Stable key of the source template |
@@ -114,6 +115,6 @@ Example:
 | Option | Valid values |
 | ------ | ------------ |
 | `--status` | `1` Draft, `2` Published, `3` Archived |
-| `--source-type` | `1` Blank, `2` BuiltIn, `3` Generated, `4` Duplicated |
+| `--source-type` | `1` Blank, `2` BuiltIn, `3` Generated, `4` Duplicated, `5` Agent |
 
 <!-- END:GENERATED entity=RecordCreationWorkflows -->

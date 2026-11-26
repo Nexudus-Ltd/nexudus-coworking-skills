@@ -117,6 +117,7 @@ Coworkers also support entity commands.
 | `--ezeep-free-printing` | bool | Whether this customer can print for free through Ezeep. |
 | `--ezeep-blue-user-id` | string | External Ezeep Blue user ID used by the printing integration. |
 | `--ezeep-blue-free-printing` | bool | Whether this customer can print for free through Ezeep Blue. |
+| `--ezeep-blue-printing-enabled` | bool | Whether this customer has an ezeep Blue printing account; turning it off removes their ezeep Blue user at the next sync. |
 | `--paper-cut-pay-as-you-print` | bool | Whether PaperCut pay-as-you-print is enabled for this customer. |
 | `--paper-cut-free-printing` | bool | Whether this customer can print for free through PaperCut. |
 | `--paper-cut-user-id` | string | External PaperCut user identifier used by the printing integration. |
@@ -184,7 +185,7 @@ Coworkers also support entity commands.
 | `--doordeck-user-guid` | string | External Doordeck user ID managed by the access integration. |
 | `--office365-subscription-id` | string | Microsoft 365 calendar subscription ID managed by the calendar integration. |
 | `--purchase-order` | string | Optional purchase-order reference used for this customer's billing. |
-| `--sync-to-square` | bool | Internal Square synchronization flag; maintained by the integration and not exposed to the agent. |
+| `--sync-to-square` | bool | Whether this customer is created and kept up to date in the location's Square customer list. |
 | `--notify-on-deliveries-email` | string | Email address for delivery notifications, limited to 254 characters. |
 | `--google-subscription-id` | string | Google calendar subscription ID managed by the calendar integration. |
 | `--coworker-contract-ids` | string | Read-only comma-separated list of all contract IDs for this customer; derived from contracts and not exposed to the agent. |
@@ -221,7 +222,7 @@ Coworkers also support entity commands.
 | `--brivo-user-id` | int | External Brivo access-control user ID managed by the integration. |
 | `--from-brivo-user-id` | range | |
 | `--to-brivo-user-id` | range | |
-| `--ezeep-printing-enabled` | bool | Internal Ezeep printing synchronization flag; managed by the integration. |
+| `--ezeep-printing-enabled` | bool | Whether this customer has an ezeep printing account; turning it off removes their ezeep user at the next sync. |
 | `--churn-probability` | decimal | Read-only predicted probability that this customer will churn, calculated by the analytics process. |
 | `--from-churn-probability` | range | |
 | `--to-churn-probability` | range | |
@@ -249,6 +250,25 @@ Coworkers also support entity commands.
 | `--from-billing-latitude` | range | |
 | `--to-billing-latitude` | range | |
 | `--archived` | bool | Whether this customer is archived. |
+| `--marketing-opt-in` | bool | Whether the customer agreed to marketing emails (offers and reminders): true opted in, false opted out, empty never asked. Only record consent the customer gave you. Someone who unsubscribed can only opt back in themselves. |
+| `--marketing-opt-in-on` | DateTime | UTC time the customer last opted in to marketing emails. |
+| `--from-marketing-opt-in-on` | range | |
+| `--to-marketing-opt-in-on` | range | |
+| `--marketing-opt-in-source` | enum | Where the customer's last marketing choice was made: SignupForm, Checkout, PortalSettings, Admin, Import, UnsubscribeLink or Promo. |
+| `--marketing-opt-out-on` | DateTime | UTC time the customer last opted out of marketing emails. |
+| `--from-marketing-opt-out-on` | range | |
+| `--to-marketing-opt-out-on` | range | |
+| `--sms-marketing-opt-in` | bool | Whether the customer agreed to marketing text messages: true opted in, false opted out, empty never asked. Only record consent the customer gave you. |
+| `--sms-marketing-opt-in-on` | DateTime | UTC time the customer last opted in to marketing text messages. |
+| `--from-sms-marketing-opt-in-on` | range | |
+| `--to-sms-marketing-opt-in-on` | range | |
+| `--acquisition-utm-source` | string | utm_source of the first visit that led to this customer record (first touch, stamped once). |
+| `--acquisition-utm-medium` | string | utm_medium of the first visit that led to this customer record. |
+| `--acquisition-utm-campaign` | string | utm_campaign of the first visit that led to this customer record. |
+| `--acquisition-referrer` | string | Site the first visit came from (host and path). |
+| `--acquired-on` | DateTime | UTC time of the first visit that led to this customer record. Stamped once. |
+| `--from-acquired-on` | range | |
+| `--to-acquired-on` | range | |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
@@ -351,6 +371,7 @@ Default sort: `FullName` ascending. If no `--order-by` is specified, the API ret
 | `--ezeep-free-printing` | bool | Whether this customer can print for free through Ezeep. |
 | `--ezeep-blue-user-id` | string | External Ezeep Blue user ID used by the printing integration. |
 | `--ezeep-blue-free-printing` | bool | Whether this customer can print for free through Ezeep Blue. |
+| `--ezeep-blue-printing-enabled` | bool | Whether this customer has an ezeep Blue printing account; turning it off removes their ezeep Blue user at the next sync. |
 | `--paper-cut-pay-as-you-print` | bool | Whether PaperCut pay-as-you-print is enabled for this customer. |
 | `--paper-cut-free-printing` | bool | Whether this customer can print for free through PaperCut. |
 | `--paper-cut-user-id` | string | External PaperCut user identifier used by the printing integration. |
@@ -404,7 +425,7 @@ Default sort: `FullName` ascending. If no `--order-by` is specified, the API ret
 | `--doordeck-user-guid` | string | External Doordeck user ID managed by the access integration. |
 | `--office365-subscription-id` | string | Microsoft 365 calendar subscription ID managed by the calendar integration. |
 | `--purchase-order` | string | Optional purchase-order reference used for this customer's billing. |
-| `--sync-to-square` | bool | Internal Square synchronization flag; maintained by the integration and not exposed to the agent. |
+| `--sync-to-square` | bool | Whether this customer is created and kept up to date in the location's Square customer list. |
 | `--notify-on-deliveries-email` | string | Email address for delivery notifications, limited to 254 characters. |
 | `--google-subscription-id` | string | Google calendar subscription ID managed by the calendar integration. |
 | `--invoice-segregation-override` | bool | Whether customer-specific invoice-segregation settings override the location-level settings. |
@@ -416,7 +437,7 @@ Default sort: `FullName` ascending. If no `--order-by` is specified, the API ret
 | `--is-default-profile` | bool | Whether this is the active customer profile when the linked user account has multiple customer profiles. |
 | `--invoice-segregate-charges` | bool | Whether one-off charges are invoiced separately from plan and contract charges when invoice segregation is enabled. |
 | `--brivo-user-id` | int | External Brivo access-control user ID managed by the integration. |
-| `--ezeep-printing-enabled` | bool | Internal Ezeep printing synchronization flag; managed by the integration. |
+| `--ezeep-printing-enabled` | bool | Whether this customer has an ezeep printing account; turning it off removes their ezeep user at the next sync. |
 | `--invoice-due-date-day` | int | Day of the month used to calculate the customer-specific invoice due date. |
 | `--monday-attendance` | enum, required | Expected Monday attendance: WorkingFromOffice or WorkingRemotely. |
 | `--tuesday-attendance` | enum, required | Expected Tuesday attendance: WorkingFromOffice or WorkingRemotely. |
@@ -430,6 +451,8 @@ Default sort: `FullName` ascending. If no `--order-by` is specified, the API ret
 | `--billing-longitude` | decimal | Optional geographic longitude for the billing address. |
 | `--billing-latitude` | decimal | Optional geographic latitude for the billing address. |
 | `--archived` | bool | Whether this customer is archived. |
+| `--marketing-opt-in` | bool | Whether the customer agreed to marketing emails (offers and reminders): true opted in, false opted out, empty never asked. Only record consent the customer gave you. Someone who unsubscribed can only opt back in themselves. |
+| `--sms-marketing-opt-in` | bool | Whether the customer agreed to marketing text messages: true opted in, false opted out, empty never asked. Only record consent the customer gave you. |
 
 #### Coworker update options
 
@@ -518,6 +541,7 @@ Default sort: `FullName` ascending. If no `--order-by` is specified, the API ret
 | `--ezeep-free-printing` | bool | Whether this customer can print for free through Ezeep. |
 | `--ezeep-blue-user-id` | string | External Ezeep Blue user ID used by the printing integration. |
 | `--ezeep-blue-free-printing` | bool | Whether this customer can print for free through Ezeep Blue. |
+| `--ezeep-blue-printing-enabled` | bool | Whether this customer has an ezeep Blue printing account; turning it off removes their ezeep Blue user at the next sync. |
 | `--paper-cut-pay-as-you-print` | bool | Whether PaperCut pay-as-you-print is enabled for this customer. |
 | `--paper-cut-free-printing` | bool | Whether this customer can print for free through PaperCut. |
 | `--paper-cut-user-id` | string | External PaperCut user identifier used by the printing integration. |
@@ -571,7 +595,7 @@ Default sort: `FullName` ascending. If no `--order-by` is specified, the API ret
 | `--doordeck-user-guid` | string | External Doordeck user ID managed by the access integration. |
 | `--office365-subscription-id` | string | Microsoft 365 calendar subscription ID managed by the calendar integration. |
 | `--purchase-order` | string | Optional purchase-order reference used for this customer's billing. |
-| `--sync-to-square` | bool | Internal Square synchronization flag; maintained by the integration and not exposed to the agent. |
+| `--sync-to-square` | bool | Whether this customer is created and kept up to date in the location's Square customer list. |
 | `--notify-on-deliveries-email` | string | Email address for delivery notifications, limited to 254 characters. |
 | `--google-subscription-id` | string | Google calendar subscription ID managed by the calendar integration. |
 | `--invoice-segregation-override` | bool | Whether customer-specific invoice-segregation settings override the location-level settings. |
@@ -583,7 +607,7 @@ Default sort: `FullName` ascending. If no `--order-by` is specified, the API ret
 | `--is-default-profile` | bool | Whether this is the active customer profile when the linked user account has multiple customer profiles. |
 | `--invoice-segregate-charges` | bool | Whether one-off charges are invoiced separately from plan and contract charges when invoice segregation is enabled. |
 | `--brivo-user-id` | int | External Brivo access-control user ID managed by the integration. |
-| `--ezeep-printing-enabled` | bool | Internal Ezeep printing synchronization flag; managed by the integration. |
+| `--ezeep-printing-enabled` | bool | Whether this customer has an ezeep printing account; turning it off removes their ezeep user at the next sync. |
 | `--invoice-due-date-day` | int | Day of the month used to calculate the customer-specific invoice due date. |
 | `--monday-attendance` | enum | Expected Monday attendance: WorkingFromOffice or WorkingRemotely. |
 | `--tuesday-attendance` | enum | Expected Tuesday attendance: WorkingFromOffice or WorkingRemotely. |
@@ -597,6 +621,8 @@ Default sort: `FullName` ascending. If no `--order-by` is specified, the API ret
 | `--billing-longitude` | decimal | Optional geographic longitude for the billing address. |
 | `--billing-latitude` | decimal | Optional geographic latitude for the billing address. |
 | `--archived` | bool | Whether this customer is archived. |
+| `--marketing-opt-in` | bool | Whether the customer agreed to marketing emails (offers and reminders): true opted in, false opted out, empty never asked. Only record consent the customer gave you. Someone who unsubscribed can only opt back in themselves. |
+| `--sms-marketing-opt-in` | bool | Whether the customer agreed to marketing text messages: true opted in, false opted out, empty never asked. Only record consent the customer gave you. |
 
 #### Coworker PII fields
 

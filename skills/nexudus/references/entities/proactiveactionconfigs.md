@@ -2,7 +2,7 @@
 
 <!-- BEGIN:GENERATED entity=ProactiveActionConfigs -->
 
-A ProactiveActionConfig is the settings row for one proactive AI agent at one location: whether it runs at all, whether it may act without human review and above what confidence, how many actions it may raise per day, how long it waits before repeating itself, which delivery channel it prefers, and any custom drafting or voice prompts. There is at most one row per location and CriteriaType, and an agent with no row is off. The default posture is human-in-the-loop: the agent raises ProposedAction records into the operator AI Inbox for review, and only turning on AutoExecute lets sufficiently confident actions go out unattended.
+A ProactiveActionConfig is the settings row for one proactive AI agent at one location: whether it runs at all, whether it may act without human review and above what confidence, how many actions it may raise per day, how long it waits before repeating itself, which delivery channel it prefers, and any custom drafting or voice prompts. There is at most one row per location and CriteriaType, and an agent with no row is off. The default posture is human-in-the-loop: the agent raises ProposedAction records into Suggestions (in the Inbox) for review, and only turning on AutoExecute lets sufficiently confident actions go out unattended.
 
 ProactiveActionConfigs support Search, Get, Create, Update, Delete.
 
@@ -42,6 +42,15 @@ ProactiveActionConfigs support Search, Get, Create, Update, Delete.
 | `--first-message` | string | Opening line spoken or sent when this agent starts an outbound conversation, up to 500 characters. Supports {{variable}} placeholders such as {{company_name}} plus the agent-specific variables listed by the criteria-variables endpoint. Empty uses the built-in opening. |
 | `--system-prompt` | string | Voice-agent system prompt for outbound conversations this agent starts, up to 2000 characters. By default the text is added to the standard prompt; starting it with "OVERRIDE:" (case-insensitive) replaces the standard prompt entirely, and the server then rejects the save unless the text also contains the {{voice_message}} placeholder. |
 | `--criteria-configuration` | string | Agent-specific thresholds as a flat JSON object of string values, keyed by the parameter keys the criteria-parameters endpoint publishes for this CriteriaType — for example reminder day counts, minimum invoice amounts or ticket thresholds. Empty means every parameter falls back to its published default. |
+| `--holdout-percent` | int | Share of eligible people (0-20) a marketing agent holds back at random and does not contact, so its extra revenue can be measured against them. Empty means the default of 10. Ignored by agents that do not support a comparison group. |
+| `--from-holdout-percent` | range | |
+| `--to-holdout-percent` | range | |
+| `--enabled-on` | DateTime | UTC time the agent was last switched on. |
+| `--from-enabled-on` | range | |
+| `--to-enabled-on` | range | |
+| `--disabled-on` | DateTime | UTC time the agent was last switched off. |
+| `--from-disabled-on` | range | |
+| `--to-disabled-on` | range | |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
@@ -72,6 +81,7 @@ Default sort: `CriteriaType` ascending. If no `--order-by` is specified, the API
 | `--first-message` | string | Opening line spoken or sent when this agent starts an outbound conversation, up to 500 characters. Supports {{variable}} placeholders such as {{company_name}} plus the agent-specific variables listed by the criteria-variables endpoint. Empty uses the built-in opening. |
 | `--system-prompt` | string | Voice-agent system prompt for outbound conversations this agent starts, up to 2000 characters. By default the text is added to the standard prompt; starting it with "OVERRIDE:" (case-insensitive) replaces the standard prompt entirely, and the server then rejects the save unless the text also contains the {{voice_message}} placeholder. |
 | `--criteria-configuration` | string | Agent-specific thresholds as a flat JSON object of string values, keyed by the parameter keys the criteria-parameters endpoint publishes for this CriteriaType — for example reminder day counts, minimum invoice amounts or ticket thresholds. Empty means every parameter falls back to its published default. |
+| `--holdout-percent` | int | Share of eligible people (0-20) a marketing agent holds back at random and does not contact, so its extra revenue can be measured against them. Empty means the default of 10. Ignored by agents that do not support a comparison group. |
 
 #### ProactiveActionConfig update options
 
@@ -89,5 +99,6 @@ Default sort: `CriteriaType` ascending. If no `--order-by` is specified, the API
 | `--first-message` | string | Opening line spoken or sent when this agent starts an outbound conversation, up to 500 characters. Supports {{variable}} placeholders such as {{company_name}} plus the agent-specific variables listed by the criteria-variables endpoint. Empty uses the built-in opening. |
 | `--system-prompt` | string | Voice-agent system prompt for outbound conversations this agent starts, up to 2000 characters. By default the text is added to the standard prompt; starting it with "OVERRIDE:" (case-insensitive) replaces the standard prompt entirely, and the server then rejects the save unless the text also contains the {{voice_message}} placeholder. |
 | `--criteria-configuration` | string | Agent-specific thresholds as a flat JSON object of string values, keyed by the parameter keys the criteria-parameters endpoint publishes for this CriteriaType — for example reminder day counts, minimum invoice amounts or ticket thresholds. Empty means every parameter falls back to its published default. |
+| `--holdout-percent` | int | Share of eligible people (0-20) a marketing agent holds back at random and does not contact, so its extra revenue can be measured against them. Empty means the default of 10. Ignored by agents that do not support a comparison group. |
 
 <!-- END:GENERATED entity=ProactiveActionConfigs -->

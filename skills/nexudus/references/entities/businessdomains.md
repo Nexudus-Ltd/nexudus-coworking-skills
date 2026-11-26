@@ -2,14 +2,7 @@
 
 <!-- BEGIN:GENERATED entity=BusinessDomains -->
 
-A **BusinessDomain** represents a custom domain or subdomain configured for a location's Members Portal.
-
-By default each location gets a `<name>.spaces.nexudus.com` address. A BusinessDomain lets you replace that with your own domain (e.g. `coworking.com`) or subdomain (e.g. `london.coworking.com`).
-
-- For custom **domains**, an SSL proxy (e.g. CloudFlare) must be configured and `SslProxy` must be set to `true`.
-- For custom **subdomains**, a CNAME record pointing to Nexudus is required. `SslProxy` must still be set to `true`.
-
-Use `ActiveFrom` and `ActiveTo` to schedule when the domain mapping takes effect. Changes typically propagate within two to three days.
+A BusinessDomain is a custom web address for a location's Members Portal, replacing its default <webaddress>.spaces.nexudus.com address with the location's own domain (coworking.com) or subdomain (members.coworking.com). On locations whose Members Portal runs on the current portal (theme vercel_v1), saving an active domain registers it with Nexudus's hosting; the location then points its DNS at Nexudus (a CNAME record for a subdomain, an A record for a root domain, plus a TXT record named _vercel when ownership has to be proved), and the SSL certificate is issued automatically once DNS is right. The exact records to add and the certificate status are shown on the domain's page in the dashboard; DNS changes can take up to 24 hours to be seen. Changing DomainURL or deleting the record removes the old address. Locations on an older portal theme need Nexudus support to set up the certificate. Always set SslProxy to true.
 
 BusinessDomains support Search, Get, Create, Update, Delete.
 

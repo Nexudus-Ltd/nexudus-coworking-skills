@@ -12,7 +12,7 @@ EventProducts support Search, Get, Create, Update, Delete.
 | `nexudus eventproducts list --id <id> --agent` | Filter by single ID |
 | `nexudus eventproducts list --id <id1> --id <id2> --agent` | Filter by multiple IDs |
 | `nexudus eventproducts list --unique-id <guid> --agent` | Filter by UniqueId (GUID) |
-| `nexudus eventproducts list --calendar-event-id <value> --name <value> --agent` | Filter eventproducts by properties |
+| `nexudus eventproducts list --calendar-event-id <value> --calendar-event-name <value> --agent` | Filter eventproducts by properties |
 | `nexudus eventproducts list --page-number 2 --page-size 10 --agent` | Paginated list |
 | `nexudus eventproducts list --order-by <property> --dir 0 --agent` | Sort results (0=asc, 1=desc) |
 | `nexudus eventproducts get <id> --agent` | Get single eventproduct |
@@ -25,6 +25,7 @@ EventProducts support Search, Get, Create, Update, Delete.
 | Option | Type | Description |
 | --- | --- | --- |
 | `--calendar-event-id` | long | ID of the event this ticket belongs to; the event's location determines the owning location for this record. |
+| `--calendar-event-name` | string | Display value for CalendarEvent.Name. |
 | `--name` | string | Required ticket name shown to customers on the Members Portal and app. |
 | `--description` | string | Optional plain-text description of this ticket shown on the Members Portal and app. |
 | `--ticket-notes` | string | Optional plain-text notes appended to the confirmation message sent to customers who purchase this ticket. |

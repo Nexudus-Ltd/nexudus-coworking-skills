@@ -66,6 +66,6 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 
 | Option | Valid values |
 | ------ | ------------ |
-| `--exemption-reason` | `1` None, `2` M01, `3` M02, `4` M04, `5` M05, `6` M06, `7` M07, `8` M09, `9` M10, `10` M11, `11` M12, `12` M13, `13` M14, `14` M15, `15` M16, `16` M19, `17` M20, `18` M21, `19` M25, `20` M26, `21` M30, `22` M31, `23` M32, `24` M33, `25` M34, `26` M40, `27` M41, `28` M42, `29` M43, `30` M99 |
+| `--exemption-reason` | `1` None, `2` M01, `3` M02, `4` M04, `5` M05, `6` M06, `7` M07, `8` M09, `9` M10, `10` M11, `11` M12, `12` M13, `13` M14, `14` M15, `15` M16, `16` M19, `17` M20, `18` M21, `19` M25, `20` M26, `21` M30, `22` M31, `23` M32, `24` M33, `25` M34, `26` M40, `27` M41, `28` M42, `29` M43, `30` M99, `31` DE_UStG_4_Nr12, `32` DE_UStG_19, `33` DE_UStG_13b, `34` DE_UStG_4_Nr1b_6a, `35` DE_UStG_4_Nr1a_6, `36` DE_UStG_12_Abs3 |
 
 <!-- END:GENERATED entity=TaxRates -->

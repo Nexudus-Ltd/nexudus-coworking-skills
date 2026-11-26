@@ -26,6 +26,7 @@ CommunityThreads support Search, Get, Create, Update, Delete.
 | --- | --- | --- |
 | `--business-id` | long | ID of the location this Discussion Board conversation belongs to |
 | `--community-group-id` | long | Optional ID of the community group that controls access to this conversation; its Public, Restricted, or Private access level applies in addition to this thread's Private setting |
+| `--community-group-name` | string | Display value for CommunityGroup.Name. |
 | `--user-id` | long | ID of the user account that authors this conversation |
 | `--coworker-id` | long | Optional ID of the customer profile displayed as the author; when omitted on creation, Nexudus uses the author's matching customer profile at the location |
 | `--subject` | string | Required title or topic of the Discussion Board conversation |

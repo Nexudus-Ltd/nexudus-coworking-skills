@@ -2,7 +2,7 @@
 
 <!-- BEGIN:GENERATED entity=ProductBookingCredits -->
 
-A ProductBookingCredit represents an amount of credit linked to a Product. When a customer purchases the product, the credit is automatically released as a CoworkerBookingCredit on the customer's account.
+A product money credit (internally ProductBookingCredit; older name: product booking credit) is an amount of money credit linked to a Product. When a customer purchases the product, the credit is automatically released as a customer money credit (CoworkerBookingCredit) on the customer's account.
 
 **When is the credit released?**
 - **Admin sale (via CoworkerProduct):** An admin can choose to release the credit before payment by setting ActivateNow = true when selling the product.

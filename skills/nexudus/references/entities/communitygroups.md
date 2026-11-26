@@ -27,6 +27,7 @@ CommunityGroups support Search, Get, Create, Update, Delete.
 | `--business-id` | long | ID of the location this community group belongs to |
 | `--business-name` | string | Display value for Business.Name. |
 | `--user-id` | long | ID of the user account that administers this group; the administrator can always view and post in it |
+| `--user-full-name` | string | Display value for User.FullName. |
 | `--name` | string | Required display name of the community group |
 | `--description` | string | Optional description of the community group's purpose shown to customers |
 | `--group-access` | enum | Access level for conversations assigned to this group: Restricted (1) lets all customers view but only the administrator and members post; Public (2) lets all customers view and post; Private (3) lets only the administrator and members view and post |
@@ -69,6 +70,18 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | `--members` | list, repeat flag | List of user IDs whose customers are group members; they can post in Restricted groups and view and post in Private groups, while the administrator always has access |
 | `--added-members` | list, repeat flag | IDs added to the Members relationship. |
 | `--removed-members` | list, repeat flag | IDs removed from the Members relationship. |
+
+#### CommunityGroup PII fields
+
+In non-interactive mode, these fields are tokenized in output. You can pass those tokens back into create/update options and the CLI resolves them before sending API requests.
+
+| Option | Category | Token example |
+| --- | --- | --- |
+| `--user-full-name` | `NAME` | `«PII:NAME:a3f2b1c9»` |
+
+Example:
+
+`nexudus communitygroups update <id> --user-full-name "«PII:NAME:a3f2b1c9»" --agent`
 
 ### CommunityGroup (key fields)
 

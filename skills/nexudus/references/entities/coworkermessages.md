@@ -33,6 +33,9 @@ CoworkerMessages support Search, Get (no Create or Delete via API).
 | `--body` | string | HTML message body; canned-response tokens are expanded for the customer before an outgoing email is queued. |
 | `--is-new-message` | bool | Whether an inbound message is still unread; outgoing messages are never unread, and the COWORKER_MESSAGE_MARK_READ command clears the flag when a message is opened. |
 | `--incoming` | bool | Whether the message was received from the customer (true) rather than sent to the customer (false); inbound messages are created by the email integration. |
+| `--ai-channel-session-id` | long | System-managed ID of the AI conversation (AI channel session) this message belongs to; null for messages outside an AI conversation. Never set it directly: a reply created with replyToMessageId joins the answered message's conversation. |
+| `--rfc-message-id` | string | RFC 5322 Message-ID of the email, without angle brackets. Generated when Nexudus sends the message; taken from the mail when it was received. A later message whose inReplyToRfcMessageId equals it is an answer to this one. |
+| `--in-reply-to-rfc-message-id` | string | RFC 5322 Message-ID named by the In-Reply-To header of a received email, without angle brackets. The same customer's message with that rfcMessageId is the one this message answers. Set by the inbox poller; empty for mail that answers nothing or was received before this was kept. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |

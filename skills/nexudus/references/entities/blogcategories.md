@@ -26,6 +26,7 @@ BlogCategories support Search, Get, Create, Update, Delete.
 | --- | --- | --- |
 | `--business-id` | long | ID of the location this blog category belongs to. |
 | `--language-id` | long | ID of the optional location language this category is limited to; leave unset for a category available in every language. |
+| `--language-name` | string | Display value for Language.Name. |
 | `--title` | string | Required category name shown in blog filters and used to group related blog posts. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |

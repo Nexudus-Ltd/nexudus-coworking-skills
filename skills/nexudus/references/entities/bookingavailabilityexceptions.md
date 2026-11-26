@@ -2,10 +2,7 @@
 
 <!-- BEGIN:GENERATED entity=BookingAvailabilityExceptions -->
 
-A **BookingAvailabilityException** blocks one or more `Resource`s from being booked during a specific date/time window. When a user tries to book a blocked resource, they see the configured `Message` instead of available time slots.
-
-Use exceptions for holidays, maintenance periods, or any other reason a resource should be temporarily unavailable. Set `EveryYear` to `true` for recurring annual closures (e.g. public holidays).
-
+A BookingAvailabilityException, called a booking closure in the dashboard (Settings > Bookings > Booking closures), stops bookings of resources between FromTime and ToTime (UTC). It blocks the Resources listed, or every resource at the location and at its child locations when Resources is empty. Anyone who tries to book a blocked resource in that period is refused with the exception's Message. EveryYear repeats it on the same dates every year (e.g. public holidays); Active = false keeps the record but blocks nothing. Use it for holidays, closures and maintenance work.
 
 BookingAvailabilityExceptions support Search, Get, Create, Update, Delete.
 BookingAvailabilityExceptions also support entity commands.
@@ -31,17 +28,15 @@ BookingAvailabilityExceptions also support entity commands.
 | --- | --- | --- |
 | `--business-id` | long | ID of the business linked to this record |
 | `--business-name` | string | Display value for Business.Name. |
-| `--from-time` | DateTime | Start date/time of the blocked period |
+| `--from-time` | DateTime | Start of the blocked period, in UTC. With EveryYear, the same date and time is blocked every year. |
 | `--from-from-time` | range | |
 | `--to-from-time` | range | |
-| `--to-time` | DateTime | End date/time of the blocked period |
+| `--to-time` | DateTime | End of the blocked period, in UTC. Must be later than FromTime. |
 | `--from-to-time` | range | |
 | `--to-to-time` | range | |
-| `--message` | string | Message shown to users who attempt to book a blocked resource |
-| `--active` | bool | Whether this exception is currently enforced |
-| `--every-year` | bool | Whether this exception recurs annually on the same dates |
-| `--resource-ids` | string | Comma-separated IDs of blocked resources |
-| `--resource-names` | string | Names of the blocked resources |
+| `--message` | string | Message shown to customers who try to book a blocked resource during this period, e.g. 'We are closed for the holidays and reopen on 2 January.' |
+| `--active` | bool | Whether this exception blocks bookings. An inactive exception is kept but blocks nothing. |
+| `--every-year` | bool | Repeats the exception every year on the same dates (e.g. public holidays). Set it explicitly: false for a one-off closure. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
@@ -61,28 +56,28 @@ Default sort: `Id` ascending. If no `--order-by` is specified, the API returns r
 | Option | Type | Description |
 | --- | --- | --- |
 | `--business-id` | long, required | ID of the business linked to this record |
-| `--resources` | list, repeat flag | List of resources linked to this record |
+| `--resources` | list, repeat flag | Resources this exception blocks. Leave empty to block every resource at the location and at its child locations. |
 | `--added-resources` | list, repeat flag | IDs added to the Resources relationship. |
 | `--removed-resources` | list, repeat flag | IDs removed from the Resources relationship. |
-| `--from-time` | DateTime, required | Start date/time of the blocked period |
-| `--to-time` | DateTime, required | End date/time of the blocked period |
-| `--message` | string, required | Message shown to users who attempt to book a blocked resource |
-| `--active` | bool | Whether this exception is currently enforced |
-| `--every-year` | bool | Whether this exception recurs annually on the same dates |
+| `--from-time` | DateTime, required | Start of the blocked period, in UTC. With EveryYear, the same date and time is blocked every year. |
+| `--to-time` | DateTime, required | End of the blocked period, in UTC. Must be later than FromTime. |
+| `--message` | string, required | Message shown to customers who try to book a blocked resource during this period, e.g. 'We are closed for the holidays and reopen on 2 January.' |
+| `--active` | bool | Whether this exception blocks bookings. An inactive exception is kept but blocks nothing. |
+| `--every-year` | bool | Repeats the exception every year on the same dates (e.g. public holidays). Set it explicitly: false for a one-off closure. |
 
 #### BookingAvailabilityException update options
 
 | Option | Type | Description |
 | --- | --- | --- |
 | `--business-id` | long | ID of the business linked to this record |
-| `--resources` | list, repeat flag | List of resources linked to this record |
+| `--resources` | list, repeat flag | Resources this exception blocks. Leave empty to block every resource at the location and at its child locations. |
 | `--added-resources` | list, repeat flag | IDs added to the Resources relationship. |
 | `--removed-resources` | list, repeat flag | IDs removed from the Resources relationship. |
-| `--from-time` | DateTime | Start date/time of the blocked period |
-| `--to-time` | DateTime | End date/time of the blocked period |
-| `--message` | string | Message shown to users who attempt to book a blocked resource |
-| `--active` | bool | Whether this exception is currently enforced |
-| `--every-year` | bool | Whether this exception recurs annually on the same dates |
+| `--from-time` | DateTime | Start of the blocked period, in UTC. With EveryYear, the same date and time is blocked every year. |
+| `--to-time` | DateTime | End of the blocked period, in UTC. Must be later than FromTime. |
+| `--message` | string | Message shown to customers who try to book a blocked resource during this period, e.g. 'We are closed for the holidays and reopen on 2 January.' |
+| `--active` | bool | Whether this exception blocks bookings. An inactive exception is kept but blocks nothing. |
+| `--every-year` | bool | Repeats the exception every year on the same dates (e.g. public holidays). Set it explicitly: false for a one-off closure. |
 
 ### BookingAvailabilityException (key fields)
 

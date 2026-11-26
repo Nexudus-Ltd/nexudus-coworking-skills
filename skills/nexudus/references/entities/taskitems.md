@@ -12,7 +12,7 @@ TaskItems support Search, Get, Create, Update, Delete.
 | `nexudus taskitems list --id <id> --agent` | Filter by single ID |
 | `nexudus taskitems list --id <id1> --id <id2> --agent` | Filter by multiple IDs |
 | `nexudus taskitems list --unique-id <guid> --agent` | Filter by UniqueId (GUID) |
-| `nexudus taskitems list --task-list-id <value> --responsible-id <value> --agent` | Filter taskitems by properties |
+| `nexudus taskitems list --task-list-id <value> --task-list-name <value> --agent` | Filter taskitems by properties |
 | `nexudus taskitems list --page-number 2 --page-size 10 --agent` | Paginated list |
 | `nexudus taskitems list --order-by <property> --dir 0 --agent` | Sort results (0=asc, 1=desc) |
 | `nexudus taskitems get <id> --agent` | Get single taskitem |
@@ -25,6 +25,7 @@ TaskItems support Search, Get, Create, Update, Delete.
 | Option | Type | Description |
 | --- | --- | --- |
 | `--task-list-id` | long | ID of the task list this task belongs to; it is required, and it also decides the owning location because a task has no location of its own |
+| `--task-list-name` | string | Display value for TaskList.Name. |
 | `--responsible-id` | long | ID of the admin user accountable for this task; it is required, and it is copied onto every customer task created from this one unless the workflow applying the list supplies its own responsible user |
 | `--responsible-full-name` | string | Display value for Responsible.FullName. |
 | `--name` | string | Title of the task, copied onto every customer task created from this one; required |

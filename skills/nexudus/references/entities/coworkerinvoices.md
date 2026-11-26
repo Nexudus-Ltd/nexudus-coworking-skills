@@ -29,6 +29,8 @@ CoworkerInvoices support Search, Get, Update (no Create or Delete via API).
 | `--coworker-card-number` | string | Display value for Coworker.CardNumber. |
 | `--coworker-go-cardless-contract-number` | string | Display value for Coworker.GoCardlessContractNumber. |
 | `--coworker-enable-go-cardless-payments` | bool | Display value for Coworker.EnableGoCardlessPayments. |
+| `--coworker-stripe-bacs-d-d-enabled` | bool | Display value for Coworker.StripeBacsDDEnabled. |
+| `--coworker-active` | bool | Display value for Coworker.Active. |
 | `--coworker-billing-email` | string | Display value for Coworker.BillingEmail. |
 | `--coworker-notify-on-new-invoice` | bool | Display value for Coworker.NotifyOnNewInvoice. |
 | `--coworker-notify-on-new-payment` | bool | Display value for Coworker.NotifyOnNewPayment. |
@@ -60,10 +62,10 @@ CoworkerInvoices support Search, Get, Update (no Create or Delete via API).
 | `--due-date` | DateTime | Optional payment due date in the location's timezone. When an invoice is created, the system calculates it using the customer's due day or InvoiceDueDatePeriod first, then a due-date term configured for a plan on the invoice's contract lines, the contract-period-start setting, and finally the location default; customer and plan periods are capped at 365 days. If several plan due-date terms apply, it uses the earliest next due date. |
 | `--from-due-date` | range | |
 | `--to-due-date` | range | |
-| `--invoice-from-date` | DateTime | Read-only start of the contract billing period, calculated from the InvoicedPeriod of the contract being invoiced. |
+| `--invoice-from-date` | DateTime | Start of the contract billing period, set from the InvoicedPeriod of the contract being invoiced. It can be corrected; changing it also moves the sale date of the plan lines and of the recurring products billed with the plan. |
 | `--from-invoice-from-date` | range | |
 | `--to-invoice-from-date` | range | |
-| `--invoice-to-date` | DateTime | Read-only end of the contract billing period, calculated from the billing period of the contract's associated plan. |
+| `--invoice-to-date` | DateTime | End of the contract billing period, set from the billing period of the contract's associated plan. It can be corrected. |
 | `--from-invoice-to-date` | range | |
 | `--to-invoice-to-date` | range | |
 | `--total-amount` | decimal | Read-only gross invoice total: sum of every line's SubTotal plus TaxAmount after each line is rounded, then rounded to the location's invoice decimal precision. |
@@ -105,6 +107,9 @@ CoworkerInvoices support Search, Get, Update (no Create or Delete via API).
 | `--moloni-payment-transferred` | bool | Whether invoice payments have been transferred to Moloni. |
 | `--storecove-invoice-status` | enum | Read-only Storecove transfer state: None, TransferFailed, Processing, ProcessingFailed, or Processed. |
 | `--auto-transfer-to-storecove` | bool | Whether the invoice is configured for automatic Storecove transfer. |
+| `--cfdi-status` | enum | Read-only Mexican invoicing (CFDI) state: None, Queued, Pending, Stamped, Failed, CancellationPending, Cancelled, CancellationRejected, or InGlobalInvoice (billed to público en general and included in a stamped global invoice). |
+| `--cfdi-uuid` | string | Read-only SAT fiscal folio (UUID) of the invoice's CFDI, or of the global invoice that includes it; empty when it has none. |
+| `--datev-status` | enum | Read-only DATEV transfer state: None (not sent), Pending (in a transfer being processed), Sent (DATEV accepted the file), Failed (DATEV refused the file or it could not be uploaded), ChangedAfterTransfer (changed in Nexudus after it was sent), Reversed (voided after it was sent), or HeldBack (a problem of it, a payment of it, its customer or the DATEV settings holds its month back from DATEV; the transfer rule tries again daily). |
 | `--refunded-on` | DateTime | Read-only date and time when the invoice was refunded. |
 | `--from-refunded-on` | range | |
 | `--to-refunded-on` | range | |
@@ -125,6 +130,7 @@ CoworkerInvoices support Search, Get, Update (no Create or Delete via API).
 | `--from-refunded-amount` | range | |
 | `--to-refunded-amount` | range | |
 | `--auto-transfer-to-xero-or-quickbooks` | bool | Whether the invoice is configured for automatic Xero or QuickBooks transfer. |
+| `--sales-channel` | enum | App the invoice was created from, such as MembersPortal, EmbeddedMembersPortal, Passport or AdminPanel. MembersPortal, EmbeddedMembersPortal and Passport invoices count as online sales. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
@@ -159,6 +165,8 @@ Default sort: `InvoiceNumber` ascending. If no `--order-by` is specified, the AP
 | `--bill-to-tax-id-number` | string | Optional tax identification number of the billed party. |
 | `--purchase-order` | string | Optional customer purchase-order reference. |
 | `--due-date` | DateTime | Optional payment due date in the location's timezone. When an invoice is created, the system calculates it using the customer's due day or InvoiceDueDatePeriod first, then a due-date term configured for a plan on the invoice's contract lines, the contract-period-start setting, and finally the location default; customer and plan periods are capped at 365 days. If several plan due-date terms apply, it uses the earliest next due date. |
+| `--invoice-from-date` | DateTime | Start of the contract billing period, set from the InvoicedPeriod of the contract being invoiced. It can be corrected; changing it also moves the sale date of the plan lines and of the recurring products billed with the plan. |
+| `--invoice-to-date` | DateTime | End of the contract billing period, set from the billing period of the contract's associated plan. It can be corrected. |
 | `--transaction-total-amount` | decimal | Stored total to collect in the payment transaction currency, set to TotalAmount multiplied by Payments.ExchangeRate and rounded to two decimals; the outstanding balance proportionally subtracts net ledger credits. |
 | `--transaction-currency-id` | long | ID of the currency used to collect payment; defaults to the location's invoice currency unless Payments.Currency specifies a transaction currency. |
 | `--transaction-exchange-rate` | decimal | Fixed multiplier from invoice currency to transaction currency, copied from the location's Payments.ExchangeRate setting when invoice totals are updated. |
