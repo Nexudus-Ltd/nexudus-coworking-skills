@@ -2,9 +2,7 @@
 
 <!-- BEGIN:GENERATED entity=Applications -->
 
-An **Application** represents a third-party application that can be installed as an add-on in a Nexudus account.
-
-Each application is owned by a developer and identified by a unique `ApplicationKey` and `SecretKey` pair. The `InstallUrl` is the endpoint Nexudus calls when a location installs the application.
+An Application represents a third-party application that can be installed as an add-on in a Nexudus account. Each application is owned by a developer and identified by a unique ApplicationKey and SecretKey pair. The InstallUrl is the endpoint Nexudus calls when a location installs the application.
 
 Applications support Search, Get, Create, Update, Delete.
 
@@ -33,6 +31,9 @@ Applications support Search, Get, Create, Update, Delete.
 | `--secret-key` | string | Secret key used to authenticate API calls from the application |
 | `--short-description` | string | Brief summary of the application shown in listing views |
 | `--description` | string | Full description of the application shown on the detail page |
+| `--logo-file-name` | string | Current file name of the logo (read-only; upload via the corresponding URL field) |
+| `--new-logo-url` | string | URL of a new file to upload as the logo |
+| `--clear-logo-file` | bool | Set to true to remove the current logo file |
 | `--install-url` | string | URL that Nexudus calls when a location installs this application |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
@@ -58,6 +59,8 @@ Default sort: `Name` ascending. If no `--order-by` is specified, the API returns
 | `--secret-key` | string | Secret key used to authenticate API calls from the application |
 | `--short-description` | string, required | Brief summary of the application shown in listing views |
 | `--description` | string | Full description of the application shown on the detail page |
+| `--new-logo-url` | string | URL of a new file to upload as the logo |
+| `--clear-logo-file` | bool | Set to true to remove the current logo file |
 | `--install-url` | string, required | URL that Nexudus calls when a location installs this application |
 | `--required-roles` | list, repeat flag | List of required roles linked to this record |
 | `--added-required-roles` | list, repeat flag | IDs added to the RequiredRoles relationship. |
@@ -73,6 +76,8 @@ Default sort: `Name` ascending. If no `--order-by` is specified, the API returns
 | `--secret-key` | string | Secret key used to authenticate API calls from the application |
 | `--short-description` | string | Brief summary of the application shown in listing views |
 | `--description` | string | Full description of the application shown on the detail page |
+| `--new-logo-url` | string | URL of a new file to upload as the logo |
+| `--clear-logo-file` | bool | Set to true to remove the current logo file |
 | `--install-url` | string | URL that Nexudus calls when a location installs this application |
 | `--required-roles` | list, repeat flag | List of required roles linked to this record |
 | `--added-required-roles` | list, repeat flag | IDs added to the RequiredRoles relationship. |

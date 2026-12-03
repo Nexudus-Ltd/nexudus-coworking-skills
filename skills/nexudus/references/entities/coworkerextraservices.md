@@ -71,6 +71,7 @@ CoworkerExtraServices support Search, Get, Create, Update, Delete.
 | `--from-invoice-date` | range | |
 | `--to-invoice-date` | range | |
 | `--is-from-tariff` | bool | Whether this credit was automatically provisioned from the customer's plan; plan-provisioned credits cannot be deleted directly. |
+| `--coworker-product-unique-id` | string | Internal identifier linking this record to the customer product that provisioned it; such records cannot be deleted directly. |
 | `--booking-unique-id` | string | Internal booking identifier that links a generated booking charge to its source booking; reverse or change the booking instead. |
 | `--automatically-added` | bool | Whether the record was created automatically for a booking rather than as a manually assigned credit; automatic records are not eligible credit. |
 | `--invoice-this-coworker` | bool | Whether to invoice this customer directly rather than their team or company paying customer. |
@@ -88,6 +89,7 @@ CoworkerExtraServices support Search, Get, Create, Update, Delete.
 | `--from-booking-to-time` | range | |
 | `--to-booking-to-time` | range | |
 | `--booking-resource-name` | string | Read-only resource name copied from the source booking; update the booking instead. |
+| `--coworker-contract-unique-id` | string | Internal identifier linking a plan-provisioned credit to its customer contract; managed by contract processing. |
 | `--from-created-on` | range | |
 | `--to-created-on` | range | |
 | `--from-updated-on` | range | |
